@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-11-28T19:23:54.046Z",
+ "generated_at": "2026-11-29T01:46:34.779Z",
  "location": "Hanover, MA",
  "weather": {
   "date": "2026-11-28",
-  "high_f": 50,
+  "high_f": 51,
   "low_f": 42,
-  "precip_chance_pct": 3,
+  "precip_chance_pct": 2,
   "summary": "Cloudy",
   "afternoon": [
    {
@@ -35,23 +35,23 @@
    },
    {
     "hour": "16:00",
-    "temp_f": 45,
+    "temp_f": 48,
     "precip_chance_pct": 1
    },
    {
     "hour": "17:00",
-    "temp_f": 44,
+    "temp_f": 46,
     "precip_chance_pct": 1
    },
    {
     "hour": "18:00",
-    "temp_f": 45,
-    "precip_chance_pct": 2
+    "temp_f": 46,
+    "precip_chance_pct": 1
    },
    {
     "hour": "19:00",
-    "temp_f": 43,
-    "precip_chance_pct": 3
+    "temp_f": 44,
+    "precip_chance_pct": 2
    }
   ]
  },
@@ -66,7 +66,20 @@
     "line": "TOR 3, BOS 1 (F)"
    }
   ],
-  "today": []
+  "today": [
+   {
+    "league": "NFL",
+    "line": "NE at LAC, 4:05 PM"
+   },
+   {
+    "league": "NBA",
+    "line": "BOS at SA, 4:00 PM"
+   },
+   {
+    "league": "NHL",
+    "line": "VAN at BOS, 5:00 PM"
+   }
+  ]
  },
  "fantasy": {
   "week": 12,
@@ -80,7 +93,7 @@
     "opponent_team": "Papa Bear Down Chi-Town",
     "opponent_record": "6-5",
     "opponent_projected": 128.1,
-    "projected": 155.5
+    "projected": 155.9
    },
    {
     "owner": "Melissa",
@@ -89,8 +102,8 @@
     "opponent_owner": "Tutes1173",
     "opponent_team": "North End Cannolis ",
     "opponent_record": "10-1",
-    "opponent_projected": 138.6,
-    "projected": 127.8
+    "opponent_projected": 139,
+    "projected": 127.9
    },
    {
     "owner": "Theo",
@@ -99,8 +112,8 @@
     "opponent_owner": "ryguy5188",
     "opponent_team": "Reno Deputies",
     "opponent_record": "6-5",
-    "opponent_projected": 142,
-    "projected": 129.7
+    "opponent_projected": 141.9,
+    "projected": 129.6
    }
   ],
   "lineup_alarm": [
