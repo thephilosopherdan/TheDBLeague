@@ -1,67 +1,62 @@
 {
- "generated_at": "2026-12-04T03:46:18.411Z",
+ "generated_at": "2026-12-04T14:09:37.739Z",
  "location": "Hanover, MA",
  "weather": {
-  "date": "2026-12-03",
-  "high_f": 54,
-  "low_f": 31,
-  "precip_chance_pct": 1,
+  "date": "2026-12-04",
+  "high_f": 52,
+  "low_f": 41,
+  "precip_chance_pct": 6,
   "summary": "Cloudy",
   "afternoon": [
    {
     "hour": "08:00",
-    "temp_f": 34,
-    "precip_chance_pct": 0
-   },
-   {
-    "hour": "09:00",
-    "temp_f": 38,
-    "precip_chance_pct": 0
-   },
-   {
-    "hour": "10:00",
     "temp_f": 43,
     "precip_chance_pct": 0
    },
    {
-    "hour": "11:00",
+    "hour": "09:00",
     "temp_f": 49,
     "precip_chance_pct": 0
    },
    {
-    "hour": "12:00",
+    "hour": "10:00",
     "temp_f": 52,
     "precip_chance_pct": 0
    },
    {
+    "hour": "11:00",
+    "temp_f": 52,
+    "precip_chance_pct": 0
+   },
+   {
+    "hour": "12:00",
+    "temp_f": 51,
+    "precip_chance_pct": 0
+   },
+   {
     "hour": "16:00",
-    "temp_f": 50,
+    "temp_f": 45,
     "precip_chance_pct": 0
    },
    {
     "hour": "17:00",
-    "temp_f": 48,
-    "precip_chance_pct": 0
+    "temp_f": 43,
+    "precip_chance_pct": 2
    },
    {
     "hour": "18:00",
-    "temp_f": 48,
-    "precip_chance_pct": 0
+    "temp_f": 43,
+    "precip_chance_pct": 4
    },
    {
     "hour": "19:00",
-    "temp_f": 48,
-    "precip_chance_pct": 0
+    "temp_f": 42,
+    "precip_chance_pct": 5
    }
   ]
  },
  "boston": {
-  "last_night": [
-   {
-    "league": "NBA",
-    "line": "BOS 105, CHA 99 (F)"
-   }
-  ],
+  "last_night": [],
   "today": []
  },
  "fantasy": {
@@ -76,7 +71,7 @@
     "opponent_team": "Reno Deputies",
     "opponent_record": "6-6",
     "opponent_projected": 126.9,
-    "projected": 159.9
+    "projected": 159.8
    },
    {
     "owner": "Melissa",
@@ -95,7 +90,7 @@
     "opponent_owner": "SquirtleSquad187",
     "opponent_team": "Warren-G Regulators",
     "opponent_record": "7-5",
-    "opponent_projected": 86.7,
+    "opponent_projected": 86.3,
     "projected": 104.6
    }
   ],
