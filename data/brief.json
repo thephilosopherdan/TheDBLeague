@@ -1,47 +1,47 @@
 {
- "generated_at": "2026-12-05T05:27:05.368Z",
+ "generated_at": "2026-12-05T14:57:45.173Z",
  "location": "Hanover, MA",
  "weather": {
   "date": "2026-12-05",
-  "high_f": 62,
+  "high_f": 60,
   "low_f": 42,
-  "precip_chance_pct": 94,
-  "summary": "Light rain",
+  "precip_chance_pct": 83,
+  "summary": "Rain",
   "afternoon": [
    {
     "hour": "08:00",
-    "temp_f": 55,
-    "precip_chance_pct": 37
+    "temp_f": 51,
+    "precip_chance_pct": 47
    },
    {
     "hour": "09:00",
-    "temp_f": 55,
-    "precip_chance_pct": 22
+    "temp_f": 52,
+    "precip_chance_pct": 13
    },
    {
     "hour": "10:00",
-    "temp_f": 58,
-    "precip_chance_pct": 4
-   },
-   {
-    "hour": "11:00",
-    "temp_f": 59,
-    "precip_chance_pct": 3
-   },
-   {
-    "hour": "12:00",
-    "temp_f": 61,
+    "temp_f": 53,
     "precip_chance_pct": 2
    },
    {
-    "hour": "16:00",
+    "hour": "11:00",
+    "temp_f": 54,
+    "precip_chance_pct": 1
+   },
+   {
+    "hour": "12:00",
     "temp_f": 57,
-    "precip_chance_pct": 3
+    "precip_chance_pct": 1
+   },
+   {
+    "hour": "16:00",
+    "temp_f": 56,
+    "precip_chance_pct": 2
    },
    {
     "hour": "17:00",
-    "temp_f": 55,
-    "precip_chance_pct": 3
+    "temp_f": 54,
+    "precip_chance_pct": 2
    },
    {
     "hour": "18:00",
@@ -50,8 +50,8 @@
    },
    {
     "hour": "19:00",
-    "temp_f": 53,
-    "precip_chance_pct": 2
+    "temp_f": 52,
+    "precip_chance_pct": 1
    }
   ]
  },
@@ -79,8 +79,8 @@
     "opponent_owner": "ryguy5188",
     "opponent_team": "Reno Deputies",
     "opponent_record": "6-6",
-    "opponent_projected": 126.7,
-    "projected": 160.1
+    "opponent_projected": 126.8,
+    "projected": 160.3
    },
    {
     "owner": "Melissa",
@@ -89,8 +89,8 @@
     "opponent_owner": "MattMcColgan",
     "opponent_team": "Brotherly Love Broskis",
     "opponent_record": "1-11",
-    "opponent_projected": 91.4,
-    "projected": 111.2
+    "opponent_projected": 91.2,
+    "projected": 111.1
    },
    {
     "owner": "Theo",
@@ -99,8 +99,8 @@
     "opponent_owner": "SquirtleSquad187",
     "opponent_team": "Warren-G Regulators",
     "opponent_record": "7-5",
-    "opponent_projected": 86,
-    "projected": 103.9
+    "opponent_projected": 85.8,
+    "projected": 103.8
    }
   ],
   "lineup_alarm": [
