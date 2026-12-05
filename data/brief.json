@@ -1,63 +1,67 @@
 {
- "generated_at": "2026-12-04T22:15:55.866Z",
+ "generated_at": "2026-12-05T05:27:05.368Z",
  "location": "Hanover, MA",
  "weather": {
-  "date": "2026-12-04",
-  "high_f": 53,
-  "low_f": 41,
-  "precip_chance_pct": 6,
-  "summary": "Cloudy",
+  "date": "2026-12-05",
+  "high_f": 62,
+  "low_f": 42,
+  "precip_chance_pct": 94,
+  "summary": "Light rain",
   "afternoon": [
    {
     "hour": "08:00",
-    "temp_f": 43,
-    "precip_chance_pct": 0
+    "temp_f": 55,
+    "precip_chance_pct": 37
    },
    {
     "hour": "09:00",
-    "temp_f": 49,
-    "precip_chance_pct": 0
+    "temp_f": 55,
+    "precip_chance_pct": 22
    },
    {
     "hour": "10:00",
-    "temp_f": 53,
-    "precip_chance_pct": 0
+    "temp_f": 58,
+    "precip_chance_pct": 4
    },
    {
     "hour": "11:00",
-    "temp_f": 53,
-    "precip_chance_pct": 0
+    "temp_f": 59,
+    "precip_chance_pct": 3
    },
    {
     "hour": "12:00",
-    "temp_f": 53,
-    "precip_chance_pct": 0
+    "temp_f": 61,
+    "precip_chance_pct": 2
    },
    {
     "hour": "16:00",
-    "temp_f": 47,
-    "precip_chance_pct": 0
+    "temp_f": 57,
+    "precip_chance_pct": 3
    },
    {
     "hour": "17:00",
-    "temp_f": 44,
-    "precip_chance_pct": 0
+    "temp_f": 55,
+    "precip_chance_pct": 3
    },
    {
     "hour": "18:00",
-    "temp_f": 43,
-    "precip_chance_pct": 0
+    "temp_f": 53,
+    "precip_chance_pct": 2
    },
    {
     "hour": "19:00",
-    "temp_f": 42,
-    "precip_chance_pct": 1
+    "temp_f": 53,
+    "precip_chance_pct": 2
    }
   ]
  },
  "boston": {
   "last_night": [],
   "today": [
+   {
+    "league": "NBA",
+    "line": "BOS at DET, 7:30 PM"
+   },
    {
     "league": "NHL",
     "line": "DET at BOS, 1:00 PM"
@@ -75,8 +79,8 @@
     "opponent_owner": "ryguy5188",
     "opponent_team": "Reno Deputies",
     "opponent_record": "6-6",
-    "opponent_projected": 127,
-    "projected": 160.6
+    "opponent_projected": 126.7,
+    "projected": 160.1
    },
    {
     "owner": "Melissa",
@@ -85,8 +89,8 @@
     "opponent_owner": "MattMcColgan",
     "opponent_team": "Brotherly Love Broskis",
     "opponent_record": "1-11",
-    "opponent_projected": 91.6,
-    "projected": 110.6
+    "opponent_projected": 91.4,
+    "projected": 111.2
    },
    {
     "owner": "Theo",
@@ -95,8 +99,8 @@
     "opponent_owner": "SquirtleSquad187",
     "opponent_team": "Warren-G Regulators",
     "opponent_record": "7-5",
-    "opponent_projected": 86.3,
-    "projected": 104.1
+    "opponent_projected": 86,
+    "projected": 103.9
    }
   ],
   "lineup_alarm": [
@@ -106,6 +110,13 @@
     "player": "Fernando Mendoza",
     "position": "QB",
     "status": "BYE"
+   },
+   {
+    "owner": "Dan",
+    "league": "ITC",
+    "player": "Brock Purdy",
+    "position": "QB",
+    "status": "Questionable"
    },
    {
     "owner": "Dan",
