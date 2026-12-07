@@ -1,62 +1,66 @@
 {
- "generated_at": "2026-12-06T22:13:56.860Z",
+ "generated_at": "2026-12-07T05:28:28.458Z",
  "location": "Hanover, MA",
  "weather": {
-  "date": "2026-12-06",
-  "high_f": 43,
-  "low_f": 39,
-  "precip_chance_pct": 7,
-  "summary": "Cloudy",
+  "date": "2026-12-07",
+  "high_f": 64,
+  "low_f": 35,
+  "precip_chance_pct": 100,
+  "summary": "Heavy rain",
   "afternoon": [
    {
     "hour": "08:00",
-    "temp_f": 40,
-    "precip_chance_pct": 0
+    "temp_f": 57,
+    "precip_chance_pct": 95
    },
    {
     "hour": "09:00",
-    "temp_f": 41,
-    "precip_chance_pct": 0
+    "temp_f": 59,
+    "precip_chance_pct": 87
    },
    {
     "hour": "10:00",
-    "temp_f": 41,
-    "precip_chance_pct": 0
+    "temp_f": 61,
+    "precip_chance_pct": 61
    },
    {
     "hour": "11:00",
-    "temp_f": 42,
-    "precip_chance_pct": 0
+    "temp_f": 63,
+    "precip_chance_pct": 29
    },
    {
     "hour": "12:00",
-    "temp_f": 43,
-    "precip_chance_pct": 0
+    "temp_f": 62,
+    "precip_chance_pct": 7
    },
    {
     "hour": "16:00",
-    "temp_f": 40,
+    "temp_f": 47,
     "precip_chance_pct": 0
    },
    {
     "hour": "17:00",
-    "temp_f": 40,
+    "temp_f": 44,
     "precip_chance_pct": 0
    },
    {
     "hour": "18:00",
-    "temp_f": 41,
+    "temp_f": 42,
     "precip_chance_pct": 0
    },
    {
     "hour": "19:00",
-    "temp_f": 40,
+    "temp_f": 41,
     "precip_chance_pct": 0
    }
   ]
  },
  "boston": {
   "last_night": [
+   {
+    "league": "NFL",
+    "line": "NE 26, BUF 24 (F)"
+   },
    {
     "league": "NBA",
     "line": "BOS 117, DET 103 (F)"
@@ -66,12 +70,7 @@
     "line": "BOS 6, DET 3 (F)"
    }
   ],
-  "today": [
-   {
-    "league": "NFL",
-    "line": "BUF at NE, 4:25 PM"
-   }
-  ]
+  "today": []
  },
  "fantasy": {
   "week": 13,
@@ -84,8 +83,8 @@
     "opponent_owner": "ryguy5188",
     "opponent_team": "Reno Deputies",
     "opponent_record": "6-6",
-    "opponent_projected": 125.5,
-    "projected": 160.4
+    "opponent_projected": 125.6,
+    "projected": 160.3
    },
    {
     "owner": "Melissa",
@@ -95,7 +94,7 @@
     "opponent_team": "Brotherly Love Broskis",
     "opponent_record": "1-11",
     "opponent_projected": 91.4,
-    "projected": 112.3
+    "projected": 112.5
    },
    {
     "owner": "Theo",
@@ -104,8 +103,8 @@
     "opponent_owner": "SquirtleSquad187",
     "opponent_team": "Warren-G Regulators",
     "opponent_record": "7-5",
-    "opponent_projected": 86.8,
-    "projected": 119.7
+    "opponent_projected": 86.9,
+    "projected": 119.8
    }
   ],
   "lineup_alarm": [
@@ -121,6 +120,13 @@
     "league": "DB",
     "player": "Jahmyr Gibbs",
     "position": "RB",
+    "status": "Questionable"
+   },
+   {
+    "owner": "Dan",
+    "league": "ITC",
+    "player": "Caleb Williams",
+    "position": "QB",
     "status": "Questionable"
    }
   ]
