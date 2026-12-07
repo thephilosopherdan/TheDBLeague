@@ -1,42 +1,42 @@
 {
- "generated_at": "2026-12-07T05:28:28.458Z",
+ "generated_at": "2026-12-07T17:59:22.468Z",
  "location": "Hanover, MA",
  "weather": {
   "date": "2026-12-07",
-  "high_f": 64,
-  "low_f": 35,
+  "high_f": 65,
+  "low_f": 36,
   "precip_chance_pct": 100,
   "summary": "Heavy rain",
   "afternoon": [
    {
     "hour": "08:00",
-    "temp_f": 57,
-    "precip_chance_pct": 95
+    "temp_f": 60,
+    "precip_chance_pct": 100
    },
    {
     "hour": "09:00",
-    "temp_f": 59,
-    "precip_chance_pct": 87
+    "temp_f": 60,
+    "precip_chance_pct": 97
    },
    {
     "hour": "10:00",
-    "temp_f": 61,
-    "precip_chance_pct": 61
+    "temp_f": 62,
+    "precip_chance_pct": 74
    },
    {
     "hour": "11:00",
-    "temp_f": 63,
-    "precip_chance_pct": 29
+    "temp_f": 62,
+    "precip_chance_pct": 25
    },
    {
     "hour": "12:00",
-    "temp_f": 62,
-    "precip_chance_pct": 7
+    "temp_f": 65,
+    "precip_chance_pct": 6
    },
    {
     "hour": "16:00",
-    "temp_f": 47,
-    "precip_chance_pct": 0
+    "temp_f": 46,
+    "precip_chance_pct": 1
    },
    {
     "hour": "17:00",
@@ -60,14 +60,6 @@
    {
     "league": "NFL",
     "line": "NE 26, BUF 24 (F)"
-   },
-   {
-    "league": "NBA",
-    "line": "BOS 117, DET 103 (F)"
-   },
-   {
-    "league": "NHL",
-    "line": "BOS 6, DET 3 (F)"
    }
   ],
   "today": []
