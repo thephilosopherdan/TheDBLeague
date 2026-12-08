@@ -56,7 +56,8 @@ const Docs = (() => {
             '<div class="doc"><div class="card"><h2>Contents</h2><ul class="toc">' +
             heads.map(h => '<li><a href="#office/constitution/' + esc(h.id) + '">' + headRuns(h) + '</a></li>').join('') + '</ul></div>' +
             '<div class="find"><label for="q"><b>Find in the Constitution</b></label><input id="q" type="search" autocomplete="off" placeholder="keeper, waiver, Briggs…"><span id="qn" class="muted small" aria-live="polite"></span></div>' +
-            '<div id="con">' + d.blocks.map(block).join('') + '</div>' + source(d) + '</div>';
+            '<div id="con">' + d.blocks.map(block).join('') + '</div>' + source(d) +
+            (d.names === 'short' ? '<p class="small muted">On this site, full names are shortened to a first name and last initial. The official document has them in full.</p>' : '') + '</div>';
         const after = root => {
             const q = root.querySelector('#q'), out = root.querySelector('#qn'), rows = Array.from(root.querySelectorAll('#con > [data-t]'));
             q.addEventListener('input', () => {
