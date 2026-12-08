@@ -1,56 +1,56 @@
 {
- "generated_at": "2026-12-07T17:59:22.468Z",
+ "generated_at": "2026-12-08T06:00:20.907Z",
  "location": "Hanover, MA",
  "weather": {
-  "date": "2026-12-07",
-  "high_f": 65,
-  "low_f": 36,
-  "precip_chance_pct": 100,
-  "summary": "Heavy rain",
+  "date": "2026-12-08",
+  "high_f": 44,
+  "low_f": 35,
+  "precip_chance_pct": 1,
+  "summary": "Cloudy",
   "afternoon": [
    {
     "hour": "08:00",
-    "temp_f": 60,
-    "precip_chance_pct": 100
-   },
-   {
-    "hour": "09:00",
-    "temp_f": 60,
-    "precip_chance_pct": 97
-   },
-   {
-    "hour": "10:00",
-    "temp_f": 62,
-    "precip_chance_pct": 74
-   },
-   {
-    "hour": "11:00",
-    "temp_f": 62,
-    "precip_chance_pct": 25
-   },
-   {
-    "hour": "12:00",
-    "temp_f": 65,
-    "precip_chance_pct": 6
-   },
-   {
-    "hour": "16:00",
-    "temp_f": 46,
-    "precip_chance_pct": 1
-   },
-   {
-    "hour": "17:00",
-    "temp_f": 44,
+    "temp_f": 36,
     "precip_chance_pct": 0
    },
    {
-    "hour": "18:00",
+    "hour": "09:00",
+    "temp_f": 39,
+    "precip_chance_pct": 0
+   },
+   {
+    "hour": "10:00",
+    "temp_f": 41,
+    "precip_chance_pct": 1
+   },
+   {
+    "hour": "11:00",
     "temp_f": 42,
     "precip_chance_pct": 0
    },
    {
-    "hour": "19:00",
+    "hour": "12:00",
+    "temp_f": 43,
+    "precip_chance_pct": 0
+   },
+   {
+    "hour": "16:00",
     "temp_f": 41,
+    "precip_chance_pct": 0
+   },
+   {
+    "hour": "17:00",
+    "temp_f": 39,
+    "precip_chance_pct": 0
+   },
+   {
+    "hour": "18:00",
+    "temp_f": 38,
+    "precip_chance_pct": 0
+   },
+   {
+    "hour": "19:00",
+    "temp_f": 37,
     "precip_chance_pct": 0
    }
   ]
@@ -62,57 +62,66 @@
     "line": "NE 26, BUF 24 (F)"
    }
   ],
-  "today": []
+  "today": [
+   {
+    "league": "NBA",
+    "line": "BOS at ATL, 7:00 PM"
+   },
+   {
+    "league": "NHL",
+    "line": "BOS at FLA, 7:00 PM"
+   }
+  ]
  },
  "fantasy": {
-  "week": 13,
+  "week": 14,
   "season_type": "regular",
   "db_league": [
    {
     "owner": "Dan",
     "team": "South Shore Dirty Dawgs",
-    "record": "9-3",
-    "opponent_owner": "ryguy5188",
-    "opponent_team": "Reno Deputies",
-    "opponent_record": "6-6",
-    "opponent_projected": 125.6,
-    "projected": 160.3
+    "record": "9-4",
+    "opponent_owner": "melissanicholle",
+    "opponent_team": "Belgian Tripel Mama",
+    "opponent_record": "5-8",
+    "opponent_projected": 96.9,
+    "projected": 142.9
    },
    {
     "owner": "Melissa",
     "team": "Belgian Tripel Mama",
-    "record": "4-8",
-    "opponent_owner": "MattMcColgan",
-    "opponent_team": "Brotherly Love Broskis",
-    "opponent_record": "1-11",
-    "opponent_projected": 91.4,
-    "projected": 112.5
+    "record": "5-8",
+    "opponent_owner": "philosopherdan",
+    "opponent_team": "South Shore Dirty Dawgs",
+    "opponent_record": "9-4",
+    "opponent_projected": 142.9,
+    "projected": 96.9
    },
    {
     "owner": "Theo",
     "team": "The Peeps of America",
-    "record": "5-7",
-    "opponent_owner": "SquirtleSquad187",
-    "opponent_team": "Warren-G Regulators",
-    "opponent_record": "7-5",
-    "opponent_projected": 86.9,
-    "projected": 119.8
+    "record": "6-7",
+    "opponent_owner": "tpatuto",
+    "opponent_team": "Vermont Maple Baddies",
+    "opponent_record": "10-3",
+    "opponent_projected": 148.2,
+    "projected": 107.5
    }
   ],
   "lineup_alarm": [
    {
     "owner": "Dan",
     "league": "DB",
-    "player": "Fernando Mendoza",
-    "position": "QB",
-    "status": "BYE"
+    "player": "Jahmyr Gibbs",
+    "position": "RB",
+    "status": "Questionable"
    },
    {
     "owner": "Dan",
     "league": "DB",
-    "player": "Jahmyr Gibbs",
-    "position": "RB",
-    "status": "Questionable"
+    "player": "Trey McBride",
+    "position": "TE",
+    "status": "BYE"
    },
    {
     "owner": "Dan",
