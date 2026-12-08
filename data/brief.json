@@ -1,46 +1,46 @@
 {
- "generated_at": "2026-12-08T06:00:20.907Z",
+ "generated_at": "2026-12-08T21:54:21.285Z",
  "location": "Hanover, MA",
  "weather": {
   "date": "2026-12-08",
-  "high_f": 44,
+  "high_f": 47,
   "low_f": 35,
-  "precip_chance_pct": 1,
+  "precip_chance_pct": 0,
   "summary": "Cloudy",
   "afternoon": [
    {
     "hour": "08:00",
-    "temp_f": 36,
+    "temp_f": 37,
     "precip_chance_pct": 0
    },
    {
     "hour": "09:00",
-    "temp_f": 39,
+    "temp_f": 40,
     "precip_chance_pct": 0
    },
    {
     "hour": "10:00",
-    "temp_f": 41,
-    "precip_chance_pct": 1
-   },
-   {
-    "hour": "11:00",
-    "temp_f": 42,
-    "precip_chance_pct": 0
-   },
-   {
-    "hour": "12:00",
     "temp_f": 43,
     "precip_chance_pct": 0
    },
    {
+    "hour": "11:00",
+    "temp_f": 44,
+    "precip_chance_pct": 0
+   },
+   {
+    "hour": "12:00",
+    "temp_f": 45,
+    "precip_chance_pct": 0
+   },
+   {
     "hour": "16:00",
-    "temp_f": 41,
+    "temp_f": 42,
     "precip_chance_pct": 0
    },
    {
     "hour": "17:00",
-    "temp_f": 39,
+    "temp_f": 40,
     "precip_chance_pct": 0
    },
    {
@@ -56,12 +56,7 @@
   ]
  },
  "boston": {
-  "last_night": [
-   {
-    "league": "NFL",
-    "line": "NE 26, BUF 24 (F)"
-   }
-  ],
+  "last_night": [],
   "today": [
    {
     "league": "NBA",
@@ -84,8 +79,8 @@
     "opponent_owner": "melissanicholle",
     "opponent_team": "Belgian Tripel Mama",
     "opponent_record": "5-8",
-    "opponent_projected": 96.9,
-    "projected": 142.9
+    "opponent_projected": 97.9,
+    "projected": 137.4
    },
    {
     "owner": "Melissa",
@@ -94,8 +89,8 @@
     "opponent_owner": "philosopherdan",
     "opponent_team": "South Shore Dirty Dawgs",
     "opponent_record": "9-4",
-    "opponent_projected": 142.9,
-    "projected": 96.9
+    "opponent_projected": 137.4,
+    "projected": 97.9
    },
    {
     "owner": "Theo",
@@ -104,8 +99,8 @@
     "opponent_owner": "tpatuto",
     "opponent_team": "Vermont Maple Baddies",
     "opponent_record": "10-3",
-    "opponent_projected": 148.2,
-    "projected": 107.5
+    "opponent_projected": 147.5,
+    "projected": 107.1
    }
   ],
   "lineup_alarm": [
@@ -122,6 +117,13 @@
     "player": "Trey McBride",
     "position": "TE",
     "status": "BYE"
+   },
+   {
+    "owner": "Dan",
+    "league": "ITC",
+    "player": "Brock Bowers",
+    "position": "TE",
+    "status": "Out"
    },
    {
     "owner": "Dan",
