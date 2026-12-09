@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-12-09T08:41:27.425Z",
+ "generated_at": "2026-12-09T23:48:19.032Z",
  "location": "Hanover, MA",
  "weather": {
   "date": "2026-12-09",
-  "high_f": 48,
+  "high_f": 49,
   "low_f": 32,
-  "precip_chance_pct": 1,
+  "precip_chance_pct": 0,
   "summary": "Cloudy",
   "afternoon": [
    {
     "hour": "08:00",
-    "temp_f": 34,
+    "temp_f": 33,
     "precip_chance_pct": 0
    },
    {
@@ -20,37 +20,37 @@
    },
    {
     "hour": "10:00",
-    "temp_f": 43,
-    "precip_chance_pct": 1
+    "temp_f": 44,
+    "precip_chance_pct": 0
    },
    {
     "hour": "11:00",
-    "temp_f": 45,
-    "precip_chance_pct": 1
-   },
-   {
-    "hour": "12:00",
     "temp_f": 46,
     "precip_chance_pct": 0
    },
    {
+    "hour": "12:00",
+    "temp_f": 48,
+    "precip_chance_pct": 0
+   },
+   {
     "hour": "16:00",
-    "temp_f": 43,
+    "temp_f": 45,
     "precip_chance_pct": 0
    },
    {
     "hour": "17:00",
-    "temp_f": 40,
+    "temp_f": 41,
     "precip_chance_pct": 0
    },
    {
     "hour": "18:00",
-    "temp_f": 38,
+    "temp_f": 39,
     "precip_chance_pct": 0
    },
    {
     "hour": "19:00",
-    "temp_f": 36,
+    "temp_f": 38,
     "precip_chance_pct": 0
    }
   ]
@@ -79,8 +79,8 @@
     "opponent_owner": "melissanicholle",
     "opponent_team": "Belgian Tripel Mama",
     "opponent_record": "5-8",
-    "opponent_projected": 98,
-    "projected": 138.2
+    "opponent_projected": 97.6,
+    "projected": 150
    },
    {
     "owner": "Melissa",
@@ -89,8 +89,8 @@
     "opponent_owner": "philosopherdan",
     "opponent_team": "South Shore Dirty Dawgs",
     "opponent_record": "9-4",
-    "opponent_projected": 138.2,
-    "projected": 98
+    "opponent_projected": 150,
+    "projected": 97.6
    },
    {
     "owner": "Theo",
@@ -99,8 +99,8 @@
     "opponent_owner": "tpatuto",
     "opponent_team": "Vermont Maple Baddies",
     "opponent_record": "10-3",
-    "opponent_projected": 147.8,
-    "projected": 106.3
+    "opponent_projected": 147.1,
+    "projected": 105.3
    }
   ],
   "lineup_alarm": [
@@ -113,13 +113,6 @@
    },
    {
     "owner": "Dan",
-    "league": "DB",
-    "player": "Trey McBride",
-    "position": "TE",
-    "status": "BYE"
-   },
-   {
-    "owner": "Dan",
     "league": "ITC",
     "player": "Brock Bowers",
     "position": "TE",
@@ -128,8 +121,8 @@
    {
     "owner": "Dan",
     "league": "ITC",
-    "player": "Caleb Williams",
-    "position": "QB",
+    "player": "Mike Evans",
+    "position": "WR",
     "status": "Questionable"
    }
   ]
