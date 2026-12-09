@@ -41,6 +41,7 @@
         const html = '<div class="hero"><p class="kicker">' + esc(lg.season) + ' season · Week ' + lg.week + ' · ' + lg.teams.length + ' teams</p>' +
             '<h1>The League of Avoiding Losses to Lifelong Drinking Buddies</h1>' +
             '<div class="actions"><a class="btn" href="#office/constitution">Read the Constitution</a><a class="link" href="#week">This week\'s games</a></div></div>' +
+            '<p class="notice" id="notice" hidden></p>' +
             '<section><div class="card-head"><h2 class="rule">Week ' + wk.week + weekTag(lg, wk.week) + '</h2><a class="link" href="#week">All weeks</a></div>' +
             (wk.games.length ? '<div class="games">' + wk.games.map(g => gameCard(wk, g)).join('') + '</div>' : '<p class="muted">Sleeper lists no games for this week.</p>') + '</section>' +
             '<section><div class="card-head"><h2 class="rule">Standings</h2><a class="link" href="#standings">Full standings</a></div>' + divisions(lg, false) + '</section>' +
@@ -48,7 +49,17 @@
                 '<p class="small muted">' + esc(rk.sheets.Rankings[0][0] || '') + '</p><div class="scroll"><table><tbody>' +
                 top.map((x, i) => '<tr><td class="rank">' + (i + 1) + '</td><td>' + Docs.teamCell(lg, x.owner) + '</td><td class="num big">' + esc(x.row[1]) + '</td></tr>').join('') +
                 '</tbody></table></div></div></section>' : '');
-        return { html, title: '' };
+        const after = root => {
+            Promise.all([unread(), Feed.posts().catch(() => [])]).then(([u, ps]) => {
+                const el = root.querySelector('#notice');
+                if (!el || !el.isConnected) return;
+                const bits = [];
+                if (u) bits.push('<b>From the Office of the Commissioner:</b> <a href="#office/messages">' + esc(u.title) + '</a>');
+                if (ps.length) bits.push('Latest write-up: <a href="#news">' + esc(ps[0].title) + '</a>');
+                if (bits.length) { el.innerHTML = bits.join(' &nbsp;·&nbsp; '); el.hidden = false; }
+            });
+        };
+        return { html, after, title: '' };
     }
 
     async function standings() {
@@ -144,8 +155,79 @@
             '<a class="tile" href="#office/constitution"><span><b>Constitution</b><span>' + (c ? 'Revision ' + esc(c.revision) + ', ' + esc(c.dated) : 'The rules') + '</span></span></a>' +
             '<a class="tile" href="#rankings"><span><b>Dynasty Rankings</b><span>Scores, how they are made, and records</span></span></a>' +
             '<a class="tile" href="#droppoints"><span><b>Drop Points</b><span>What each team must drop, and the list</span></span></a>' +
+            '<a class="tile" href="#office/messages"><span><b>Messages</b><span>From the Office of the Commissioner</span></span></a>' +
             '<a class="tile" href="#office/changelog"><span><b>Change log</b><span>Every change to a league document</span></span></a></div>';
         return { html, title: 'League Office' };
+    }
+
+    // ----- write-ups and messages from the league database -----
+    const when = ms => ms ? new Date(ms).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }) : '';
+    function sectionHtml(s) {
+        const h = s.heading ? '<h3>' + esc(s.heading) + (s.ai ? '<span class="ai">Written by AI from the week\'s numbers</span>' : '') + '</h3>' : '';
+        let body = '';
+        if (s.kind === 'text') body = s.body.split(/\n\s*\n/).map(x => '<p>' + esc(x) + '</p>').join('');
+        else if (s.kind === 'list') body = '<ul>' + s.items.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul>';
+        else if (s.kind === 'table') body = '<div class="scroll"><table><thead><tr>' + s.columns.map(c => '<th>' + esc(c) + '</th>').join('') + '</tr></thead><tbody>' +
+            s.rows.map(r => '<tr>' + r.map(c => '<td>' + esc(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+        return h + body + (s.note ? '<p class="small muted">' + esc(s.note) + '</p>' : '');
+    }
+    const signed = '<p class="signed">The League Clerk<br><span class="small muted">Office of the Commissioner</span></p>';
+    const postHtml = (p, kicker) => '<article class="card post"><p class="kicker">' + esc(kicker) + '</p><h2>' + esc(p.title) + '</h2>' +
+        (p.posted ? '<p class="small muted">Posted ' + esc(when(p.posted)) + '</p>' : '') + p.sections.map(sectionHtml).join('') + signed + '</article>';
+    const seenUpdate = () => { try { return +localStorage.getItem('dbl-seen-update') || 0; } catch (e) { return 0; } };
+    async function unread() {
+        try { const ups = await Feed.updates(); return ups.length && ups[0].posted > seenUpdate() ? ups[0] : null; } catch (e) { return null; }
+    }
+    function dot(on) { const d = document.getElementById('navdot'); if (d) d.hidden = !on; }
+
+    async function news(id) {
+        let posts = [], down = false;
+        try { posts = await Feed.posts(); } catch (e) { down = true; }
+        const top = head('From the Office of the Commissioner', 'This Week', 'The week\'s write-up, made from Sleeper\'s numbers. For live scores see <a href="#week">Games</a>.');
+        if (!posts.length) return { html: top + '<p class="notice">' + (down ? 'The write-ups are not available right now.' : 'No write-up has been posted yet.') + '</p>', title: 'This Week' };
+        const p = posts.find(x => x.id === id) || posts[0];
+        const others = posts.filter(x => x !== p).slice(0, 12);
+        const html = top + postHtml(p, p.label) + (others.length ? '<section><h2 class="rule" style="display:inline-block">Earlier write-ups</h2><div class="weekbar block">' +
+            others.map(x => '<a class="pill" href="#news/' + esc(x.id) + '">' + esc(x.week ? 'Week ' + x.week + (x.season !== p.season ? ', ' + x.season : '') : x.season + ' offseason') + '</a>').join('') + '</div></section>' : '');
+        return { html, title: p.title };
+    }
+
+    async function messages() {
+        let ups = [], down = false;
+        try { ups = await Feed.updates(); } catch (e) { down = true; }
+        if (ups.length) { try { localStorage.setItem('dbl-seen-update', String(ups[0].posted)); } catch (e) {} dot(false); }
+        const html = head('League Office', 'Messages', 'From the Office of the Commissioner, newest first.') +
+            (ups.length ? '<div class="stack">' + ups.map(u => postHtml(u, 'From the Office of the Commissioner')).join('') + '</div>'
+                : '<p class="notice">' + (down ? 'Messages are not available right now.' : 'No messages yet.') + '</p>');
+        return { html, title: 'Messages' };
+    }
+
+    // The strip under the top bar: a new message, the latest write-up, and this week's scores.
+    async function ticker() {
+        const bar = document.getElementById('ticker'), box = document.getElementById('tickerin');
+        if (!bar || !box) return;
+        const items = [];
+        const [u, ps] = await Promise.all([unread(), Feed.posts().catch(() => [])]);
+        dot(!!u);
+        if (u) items.push(['Message', u.title, '#office/messages']);
+        if (ps.length) items.push(['Write-up', ps[0].title, '#news']);
+        try {
+            const lg = await Sleeper.league(), wk = await Sleeper.week(lg.week);
+            wk.games.forEach(g => {
+                if (g.sides.length !== 2) return;
+                const a = g.sides[0], b = g.sides[1], begun = a.pts > 0 || b.pts > 0;
+                items.push(['Week ' + wk.week, begun ? a.team.name + ' ' + pts(a.pts) + ', ' + b.team.name + ' ' + pts(b.pts) : a.team.name + ' v ' + b.team.name, '#game/' + wk.week + '/' + g.id]);
+            });
+        } catch (e) { /* Sleeper not answering: the ticker just has less in it */ }
+        if (!items.length) return;
+        const row = items.map(i => '<a href="' + esc(i[2]) + '"><b>' + esc(i[0]) + '</b>' + esc(i[1]) + '</a>').join('');
+        box.innerHTML = row;
+        bar.hidden = false;
+        if (box.scrollWidth > bar.clientWidth) {          // only move when it does not fit; the second copy makes the loop seamless
+            box.innerHTML = row + row.replace(/<a /g, '<a tabindex="-1" aria-hidden="true" ');
+            bar.style.setProperty('--tick', Math.max(30, Math.round(box.scrollWidth / 2 / 45)) + 's');
+            bar.classList.add('move');
+        }
     }
 
     function notFound() {
@@ -157,6 +239,7 @@
     function pick(parts) {
         switch (parts[0] || 'home') {
             case 'home': return [home, 'home'];
+            case 'news': return [() => news(parts[1]), 'news'];
             case 'standings': return [standings, 'standings'];
             case 'week': return [() => weekPage(parts[1]), 'week'];
             case 'game': return [() => game(parts[1], parts[2]), 'week'];
@@ -167,6 +250,7 @@
             case 'office':
                 if (parts[1] === 'constitution') return [() => Docs.constitution(parts[2]), 'office'];
                 if (parts[1] === 'changelog') return [Docs.changelog, 'office'];
+                if (parts[1] === 'messages') return [messages, 'office'];
                 return [parts[1] ? async () => notFound() : office, 'office'];
             default: return [async () => notFound(), ''];
         }
@@ -205,4 +289,5 @@
     });
     label();
     show();
+    ticker();
 })();

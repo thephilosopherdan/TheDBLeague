@@ -20,5 +20,9 @@ const DBL = {
         '1294496852862865408': { first: 'Theo',    team: 'The Peeps of America',     logo: 'logos/peeps.png' }
     },
     fallbackLogo: 'logos/league-mark.png',
+    // The league database (Firestore): weekly write-ups and messages from the Office of the Commissioner.
+    // "project" is the Firebase project id (made 2026-12-08 under the commissioner's own Google account; this league only).
+    // If it is ever empty the site simply shows no posts.
+    feed: { project: 'the-db-league', collection: 'feed', updates: 'updates' },
     lastWeek: 18            // the last week Sleeper can hold a fantasy game; the league's own weeks come from Sleeper
 };
