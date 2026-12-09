@@ -154,10 +154,55 @@
         const html = head('League Office', 'League Office', 'The league\'s official documents, as kept by the commissioner.') + '<div class="tiles">' +
             '<a class="tile" href="#office/constitution"><span><b>Constitution</b><span>' + (c ? 'Revision ' + esc(c.revision) + ', ' + esc(c.dated) : 'The rules') + '</span></span></a>' +
             '<a class="tile" href="#rankings"><span><b>Dynasty Rankings</b><span>Scores, how they are made, and records</span></span></a>' +
+            '<a class="tile" href="#dynasties"><span><b>The Dynasties</b><span>The first dynasty, its Victor, champions and records</span></span></a>' +
             '<a class="tile" href="#droppoints"><span><b>Drop Points</b><span>What each team must drop, and the list</span></span></a>' +
             '<a class="tile" href="#office/messages"><span><b>Messages</b><span>From the Office of the Commissioner</span></span></a>' +
             '<a class="tile" href="#office/changelog"><span><b>Change log</b><span>Every change to a league document</span></span></a></div>';
         return { html, title: 'League Office' };
+    }
+
+    // ----- the dynasties: every line is read from the Constitution or the Dynasty Rankings workbook -----
+    async function dynasties() {
+        const [c, rk] = await Promise.all([Docs.load('constitution'), Docs.load('rankings').catch(() => null)]);
+        const text = b => (b.x != null ? b.x : (b.r || []).map(r => r[0]).join('')).replace(/\s+/g, ' ').trim();
+        const sec = re => {                                   // the lines under the sub-heading that matches
+            const i = c.blocks.findIndex(b => b.k === 's' && re.test(text(b)));
+            if (i < 0) return null;
+            const out = [];
+            for (let j = i + 1; j < c.blocks.length && c.blocks[j].k === 'p'; j++) out.push({ t: text(c.blocks[j]), label: (c.blocks[j].r || []).every(r => /b/.test(r[1] || '')) });
+            return { title: text(c.blocks[i]).replace(/:\s*$/, ''), lines: out.filter(l => l.t) };
+        };
+        const list = s => !s ? '' : '<h3 class="block" style="margin-top:18px">' + esc(s.title) + '</h3><ul class="plain">' +
+            s.lines.map(l => l.label ? '</ul><p class="small muted" style="margin:12px 0 4px">' + esc(l.t) + '</p><ul class="plain">' : '<li>' + esc(l.t) + '</li>').join('') + '</ul>';
+        const victor = sec(/^Dynasty Victor\b.*1st Dynasty/i), final = sec(/Final Standings.*1st Dynasty/i);
+        const table = (cols, rows) => '<div class="scroll"><table><thead><tr>' + cols.map((x, i) => '<th' + (i === cols.length - 1 && cols.length > 2 ? ' class="num"' : '') + '>' + esc(x) + '</th>').join('') + '</tr></thead><tbody>' +
+            rows.map(r => '<tr>' + r.map((x, i) => '<td' + (i === r.length - 1 && r.length > 2 ? ' class="num"' : '') + '>' + esc(x) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+        let finalHtml = '';
+        if (final) {
+            const rows = final.lines.map((l, i) => { const k = l.t.lastIndexOf(' - '); return k < 0 ? null : [String(i + 1), l.t.slice(0, k).trim(), l.t.slice(k + 3).trim()]; }).filter(Boolean);
+            finalHtml = '<h3 class="block" style="margin-top:18px">' + esc(final.title) + '</h3>' + table(['#', 'Owner', 'Final score'], rows);
+        }
+        const first = '<div class="card"><p class="kicker">The first dynasty</p>' +
+            (victor ? '<h2>' + esc(victor.lines.map(l => l.t).join(' ')) + '</h2><p class="small muted">' + esc(victor.title) + '</p>' : '<h2>The 1st Dynasty</h2>') +
+            finalHtml + list(sec(/^Championships of the Frank|^Championships of the .*1st/i)) + list(sec(/^Record Holders of the 1st Dynasty/i)) + '</div>';
+        const R = rk && rk.sheets ? rk.sheets : {};
+        const rsheet = R.Rankings || [], top = (rsheet[0] || []).filter(Boolean);
+        const second = '<div class="card"><p class="kicker">The second dynasty, in progress</p><h2>' + esc(top[1] || 'The 2nd Dynasty') + '</h2>' +
+            '<p class="small muted">' + esc([top[0], top[2]].filter(Boolean).join(' · ')) + ' · <a href="#rankings">See the rankings</a></p>' +
+            list(sec(/^Championships of the 2nd Dynasty.*Permanent Names Established/i)) + list(sec(/^Championships of the 2nd Dynasty.*Pre Permanent/i)) + list(sec(/^Record Holders of the 2nd Dynasty/i)) + '</div>';
+        let records = '';
+        const rec = (R.Records || []).slice(1).filter(r => r[0]);
+        if (rec.length) {
+            records = '<div class="card block"><h2>Records in the Dynasty Rankings</h2><p class="small muted">The records sheet of the Dynasty Rankings workbook, as it stands.</p>' +
+                table(['Record', 'Holder', 'Mark'], rec.map(r => [r[0], r[1] || '', r.slice(2).filter(Boolean).join(' · ')]));
+            const hi = rsheet.findIndex(r => r[0] === 'Owner'), h = rsheet[hi] || [], bi = h.indexOf('Record Holder Bonus'), ri = h.indexOf('Record');
+            const got = hi < 0 || bi < 0 ? [] : rsheet.slice(hi + 1).filter(r => r[0] && r[bi]);
+            if (got.length) records += '<h3 class="block" style="margin-top:18px">Record bonus in the current rankings</h3>' + table(['Owner', 'For', 'Points'], got.map(r => [r[0], ri >= 0 ? r[ri] : '', r[bi]]));
+            records += '</div>';
+        }
+        const html = head('Dynasty Rankings', 'The Dynasties', 'Copied from the Constitution (revision ' + esc(c.revision) + ') and the Dynasty Rankings workbook. Nothing on this page is typed in.') +
+            '<div class="grid g2">' + first + second + '</div>' + records;
+        return { html, title: 'The Dynasties' };
     }
 
     // ----- write-ups and messages from the league database -----
@@ -246,6 +291,7 @@
             case 'teams': return [teams, 'teams'];
             case 'team': return [() => team(parts[1]), 'teams'];
             case 'rankings': return [async () => Docs.rankings(await lgOrNull()), 'rankings'];
+            case 'dynasties': return [dynasties, 'rankings'];
             case 'droppoints': return [async () => Docs.droppoints(await lgOrNull()), 'droppoints'];
             case 'office':
                 if (parts[1] === 'constitution') return [() => Docs.constitution(parts[2]), 'office'];

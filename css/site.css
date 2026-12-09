@@ -189,3 +189,7 @@ code { font-size: .9em; background: var(--card); border: 1px solid var(--line); 
 .desk input[type=text], .desk textarea { width: 100%; font: 16px var(--body); padding: 10px 12px; border: 1px solid var(--line); border-radius: 3px; background: var(--ground); color: var(--ink); }
 .desk textarea { min-height: 220px; }
 .btn:disabled, .pill:disabled { opacity: .5; cursor: default; }
+ul.plain { list-style: none; margin: 6px 0 0; padding: 0; }
+ul.plain li { padding: 7px 0; border-bottom: 1px solid var(--line); }
+ul.plain li:last-child { border-bottom: 0; }
+ul.plain:empty { display: none; }
