@@ -59,9 +59,10 @@ const Sleeper = (() => {
         else if (sameSeason && state.season_type === 'regular') week = Math.min(Math.max(state.week || 1, 1), DBL.lastWeek);
         else if (!sameSeason && Number(state.season) > Number(lg.season)) week = DBL.lastWeek;
         const playoffStart = (lg.settings && lg.settings.playoff_week_start) || null;
+        const playoffTeams = (lg.settings && lg.settings.playoff_teams) || null;
         const byRid = {};
         teams.forEach(t => { byRid[t.rid] = t; });
-        return { season: lg.season, status: lg.status, teams, byRid, divs, week, playoffStart, leagueName: lg.name };
+        return { season: lg.season, status: lg.status, teams, byRid, divs, week, playoffStart, playoffTeams, leagueName: lg.name, scoring: lg.scoring_settings || {} };
     }
 
     // One week's games: pairs of sides, each with its team, score and lineup.
@@ -88,5 +89,58 @@ const Sleeper = (() => {
         return { name: p.full_name || ((p.first_name || '') + ' ' + (p.last_name || '')).trim() || (p.team + ' D/ST'), pos: (p.fantasy_positions && p.fantasy_positions[0]) || p.position || '', nfl: p.team || '' };
     }
 
-    return { league, week, players, playerName };
+    // ----- projections (shown beside scores for the week being played) -----
+    // Feeds that change: one copy in memory, asked for again only after so many seconds. Nothing is stored.
+    const timed = {};
+    function fresh(url, seconds) {
+        const hit = timed[url];
+        if (hit && Date.now() - hit.t < seconds * 1000) return hit.p;
+        const p = fetch(url).then(res => { if (!res.ok) throw new Error('Sleeper answered ' + res.status + ' for ' + url); return res.json(); });
+        timed[url] = { t: Date.now(), p };
+        p.catch(() => { delete timed[url]; });
+        return p;
+    }
+    // Which NFL team each player is on. Taken from the big player list once, then a small copy is kept for a week.
+    async function nflTeams() {
+        const key = 'dbl:nflteams';
+        try { const hit = JSON.parse(localStorage.getItem(key) || 'null'); if (hit && Date.now() - hit.t < 7 * 864e5) return hit.v; } catch (e) {}
+        const all = await players(), v = {};
+        Object.keys(all).forEach(id => { const p = all[id]; if (p && p.team) v[id] = p.team; });
+        try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), v })); } catch (e) {}
+        return v;
+    }
+    // Gives a function that works out one side's projected total, or null when week n is not the week being played.
+    // Each starter's projected stats (Sleeper's) are scored with this league's own scoring settings, read from Sleeper.
+    // Per starter: NFL game finished or no game, his real points; not started, his projection; in progress, the higher of the two.
+    async function projector(n) {
+        const lg = await league();
+        if (n !== lg.week || lg.status === 'complete') return null;
+        const [proj, sched, teams] = await Promise.all([
+            fresh(BASE + '/projections/nfl/regular/' + lg.season + '/' + n, 600),
+            fresh('https://api.sleeper.app/schedule/nfl/regular/' + lg.season, 120), nflTeams()]);
+        const sc = lg.scoring, status = {};
+        (sched || []).forEach(g => { if (Number(g.week) === n) { status[g.home] = g.status || ''; status[g.away] = g.status || ''; } });
+        const one = id => {
+            const st = proj && proj[id]; let t = 0;
+            if (st) Object.keys(st).forEach(k => { if (typeof sc[k] === 'number' && typeof st[k] === 'number') t += sc[k] * st[k]; });
+            return t;
+        };
+        return side => {
+            const out = { total: 0, left: 0, by: {} };
+            side.starters.forEach((id, i) => {
+                if (!id || id === '0') return;
+                const state = status[teams[id] || (/^[A-Z]{2,3}$/.test(id) ? id : '')];
+                const act = typeof side.startersPts[i] === 'number' ? side.startersPts[i] : (side.playersPts[id] || 0);
+                let v, open = false;
+                if (state === undefined || /complete|final|closed/i.test(state)) v = act;
+                else if (state === 'pre_game') { v = one(id); open = true; }
+                else { v = Math.max(act, one(id)); open = true; }
+                out.total += v;
+                if (open) { out.left++; out.by[id] = v; }
+            });
+            return out;
+        };
+    }
+
+    return { league, week, players, playerName, projector };
 })();

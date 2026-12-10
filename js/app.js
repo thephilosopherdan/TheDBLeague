@@ -26,8 +26,29 @@
         const begun = g.sides.some(s => s.pts > 0);                 // nothing scored yet: show a dash, not 0.00
         const ahead = s => begun && g.sides.length > 1 && s.pts === top && g.sides.filter(x => x.pts === top).length === 1;
         const inner = g.sides.map(s => '<div class="side' + (ahead(s) ? ' lead' : '') + '">' + logo(s.team, 'logo') +
-            '<span class="nm">' + esc(s.team.name) + '<span class="rec">' + esc(s.team.owner) + ' · ' + rec(s.team) + '</span></span><span class="pts">' + (begun ? pts(s.pts) : '–') + '</span></div>').join('');
+            '<span class="nm">' + esc(s.team.name) + '<span class="rec">' + esc(s.team.owner) + ' · ' + rec(s.team) + '</span></span><span class="pts" data-proj="' + s.rid + '">' + (begun ? pts(s.pts) : '–') + '</span></div>').join('');
         return '<a class="game" href="#game/' + wk.week + '/' + g.id + '">' + inner + '</a>';
+    }
+    // Projections are filled in after the page is drawn, so a slow feed never holds a page up. Only for the week being played.
+    const projHtml = (real, p) => real > 0 ? pts(real) + '<small class="pj">proj ' + pts(p) + '</small>' : '<span class="pjn">' + pts(p) + '</span><small class="pj">proj</small>';
+    async function fillProj(root, wk, detail) {
+        let fn = null;
+        try { fn = await Sleeper.projector(wk.week); } catch (e) { return; }
+        if (!fn || !root.isConnected) return;
+        let any = false;
+        wk.games.forEach(g => g.sides.forEach(s => {
+            const p = fn(s);
+            if (!p.left) return;
+            any = true;
+            root.querySelectorAll('[data-proj="' + s.rid + '"]').forEach(el => { el.innerHTML = projHtml(s.pts, p.total); });
+            if (detail) s.starters.forEach((id, i) => {
+                if (p.by[id] === undefined) return;
+                const el = root.querySelector('[data-pp="' + s.rid + ':' + id + '"]');
+                if (el) el.innerHTML = projHtml(typeof s.startersPts[i] === 'number' ? s.startersPts[i] : 0, p.by[id]);
+            });
+        }));
+        const note = root.querySelector('#projnote');
+        if (note && any) note.hidden = false;
     }
     function weekTag(lg, n) {
         return lg.playoffStart && n >= lg.playoffStart ? ' <span class="tag">Playoff weeks</span>' : '';
@@ -50,6 +71,7 @@
                 top.map((x, i) => '<tr><td class="rank">' + (i + 1) + '</td><td>' + Docs.teamCell(lg, x.owner) + '</td><td class="num big">' + esc(x.row[1]) + '</td></tr>').join('') +
                 '</tbody></table></div></div></section>' : '');
         const after = root => {
+            fillProj(root, wk);
             Promise.all([unread(), Feed.posts().catch(() => [])]).then(([u, ps]) => {
                 const el = root.querySelector('#notice');
                 if (!el || !el.isConnected) return;
@@ -79,15 +101,15 @@
             (n < DBL.lastWeek ? '<a class="pill" href="#week/' + (n + 1) + '">Week ' + (n + 1) + ' →</a>' : '') + weekTag(lg, n) + '</div>' +
             (wk.games.length ? '<div class="games">' + wk.games.map(g => gameCard(wk, g)).join('') + '</div>' : '<p class="muted">Sleeper lists no games for week ' + n + '.</p>') +
             (wk.byes.length ? '<p class="muted block">No game this week: ' + wk.byes.map(s => esc(s.team.name)).join(', ') + '.</p>' : '');
-        return { html, title: 'Week ' + n };
+        return { html, after: root => { fillProj(root, wk); }, title: 'Week ' + n };
     }
 
     function lineup(all, s) {
-        const row = (id, p) => { const x = Sleeper.playerName(all, id); return '<tr><td>' + esc(x.pos) + '</td><td><b>' + esc(x.name) + '</b> <span class="muted small">' + esc(x.nfl) + '</span></td><td class="num">' + pts(p) + '</td></tr>'; };
-        const starters = s.starters.map((id, i) => id && id !== '0' ? row(id, s.startersPts[i]) : '<tr><td></td><td class="muted">Empty spot</td><td class="num">0.00</td></tr>').join('');
+        const row = (id, p, st) => { const x = Sleeper.playerName(all, id); return '<tr><td>' + esc(x.pos) + '</td><td><b>' + esc(x.name) + '</b> <span class="muted small">' + esc(x.nfl) + '</span></td><td class="num"' + (st ? ' data-pp="' + s.rid + ':' + esc(id) + '"' : '') + '>' + pts(p) + '</td></tr>'; };
+        const starters = s.starters.map((id, i) => id && id !== '0' ? row(id, s.startersPts[i], true) : '<tr><td></td><td class="muted">Empty spot</td><td class="num">0.00</td></tr>').join('');
         const bench = s.players.filter(id => s.starters.indexOf(id) < 0).map(id => row(id, s.playersPts[id])).join('');
         return '<div class="card"><div class="banner"><img src="' + esc(s.team.logo) + '" alt="" style="width:64px;height:64px"><div><h2><a href="#team/' + s.team.rid + '" style="color:inherit;text-decoration:none">' + esc(s.team.name) +
-            '</a></h2><p class="muted small" style="margin:2px 0 0">' + esc(s.team.owner) + ' · ' + rec(s.team) + '</p></div><div style="margin-left:auto" class="stat"><b>' + pts(s.pts) + '</b><span>Points</span></div></div>' +
+            '</a></h2><p class="muted small" style="margin:2px 0 0">' + esc(s.team.owner) + ' · ' + rec(s.team) + '</p></div><div style="margin-left:auto" class="stat"><b data-proj="' + s.rid + '">' + pts(s.pts) + '</b><span>Points</span></div></div>' +
             '<h3 class="block">Starters</h3><div class="scroll"><table><tbody>' + starters + '</tbody></table></div>' +
             (bench ? '<h3 class="block">Bench</h3><div class="scroll"><table><tbody>' + bench + '</tbody></table></div>' : '') + '</div>';
     }
@@ -99,8 +121,9 @@
         const html = head(lg.season + ' season · Week ' + n, g.sides.map(s => s.team.name).join(' v '), '') +
             '<div class="weekbar"><a class="pill" href="#week/' + n + '">← All week ' + n + ' games</a></div>' +
             (all ? '' : '<p class="notice">Sleeper\'s player list did not load, so players show by number.</p>') +
-            '<div class="grid g2">' + g.sides.map(s => lineup(all, s)).join('') + '</div>';
-        return { html, title: 'Week ' + n };
+            '<div class="grid g2">' + g.sides.map(s => lineup(all, s)).join('') + '</div>' +
+            '<p class="small muted block" id="projnote" hidden>Projections are Sleeper\'s, scored with this league\'s own settings. They are rough while a game is being played.</p>';
+        return { html, after: root => { fillProj(root, { week: n, games: [g] }, true); }, title: 'Week ' + n };
     }
 
     async function teams() {
@@ -256,23 +279,29 @@
         dot(!!u);
         if (u) items.push(['Message', u.title, '#office/messages']);
         if (ps.length) items.push(['Write-up', ps[0].title, '#news']);
-        try {
-            const lg = await Sleeper.league(), wk = await Sleeper.week(lg.week);
-            wk.games.forEach(g => {
+        let wk = null;
+        try { const lg = await Sleeper.league(); wk = await Sleeper.week(lg.week); } catch (e) { /* Sleeper not answering: the ticker just has less in it */ }
+        const draw = fn => {
+            const all = items.slice();
+            if (wk) wk.games.forEach(g => {
                 if (g.sides.length !== 2) return;
-                const a = g.sides[0], b = g.sides[1], begun = a.pts > 0 || b.pts > 0;
-                items.push(['Week ' + wk.week, begun ? a.team.name + ' ' + pts(a.pts) + ', ' + b.team.name + ' ' + pts(b.pts) : a.team.name + ' v ' + b.team.name, '#game/' + wk.week + '/' + g.id]);
+                const p = g.sides.map(s => fn ? fn(s) : null), begun = g.sides.some(s => s.pts > 0), open = p.some(x => x && x.left);
+                const one = (s, x) => s.team.name + (s.pts > 0 ? ' ' + pts(s.pts) + (x && x.left ? ' (proj ' + pts(x.total) + ')' : '') : (x && x.left ? ' proj ' + pts(x.total) : (begun ? ' ' + pts(s.pts) : '')));
+                all.push(['Week ' + wk.week, begun || open ? one(g.sides[0], p[0]) + ', ' + one(g.sides[1], p[1]) : g.sides[0].team.name + ' v ' + g.sides[1].team.name, '#game/' + wk.week + '/' + g.id]);
             });
-        } catch (e) { /* Sleeper not answering: the ticker just has less in it */ }
-        if (!items.length) return;
-        const row = items.map(i => '<a href="' + esc(i[2]) + '"><b>' + esc(i[0]) + '</b>' + esc(i[1]) + '</a>').join('');
-        box.innerHTML = row;
-        bar.hidden = false;
-        if (box.scrollWidth > bar.clientWidth) {          // only move when it does not fit; the second copy makes the loop seamless
-            box.innerHTML = row + row.replace(/<a /g, '<a tabindex="-1" aria-hidden="true" ');
-            bar.style.setProperty('--tick', Math.max(30, Math.round(box.scrollWidth / 2 / 45)) + 's');
-            bar.classList.add('move');
-        }
+            if (!all.length) return;
+            const row = all.map(i => '<a href="' + esc(i[2]) + '"><b>' + esc(i[0]) + '</b>' + esc(i[1]) + '</a>').join('');
+            bar.classList.remove('move');
+            box.innerHTML = row;
+            bar.hidden = false;
+            if (box.scrollWidth > bar.clientWidth) {          // only move when it does not fit; the second copy makes the loop seamless
+                box.innerHTML = row + row.replace(/<a /g, '<a tabindex="-1" aria-hidden="true" ');
+                bar.style.setProperty('--tick', Math.max(30, Math.round(box.scrollWidth / 2 / 45)) + 's');
+                bar.classList.add('move');
+            }
+        };
+        draw(null);
+        if (wk) Sleeper.projector(wk.week).then(fn => { if (fn) draw(fn); }).catch(() => {});
     }
 
     function notFound() {

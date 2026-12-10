@@ -109,14 +109,83 @@ const Docs = (() => {
         const retired = d.sheets.Retired.slice(2).filter(r => r[0]);
         const html = '<div class="page-head"><p class="kicker">' + esc(top.slice(1).join(' · ')) + '</p><h1>Dynasty Rankings</h1>' +
             '<p class="lede">' + esc(top[0] || '') + '. Kept by the commissioner; the site only puts the owners in order of score.</p></div>' +
-            '<div class="card">' + tbl + '</div>' +
+            '<div class="card">' + tbl + '</div><div id="inseason"></div>' +
             '<div class="grid g2 block"><div class="card"><h2>How the score is made</h2><p class="small muted">From the workbook\'s Scoring sheet. The full rule is Amendment I of the <a href="#office/constitution">Constitution</a>.</p>' +
             table(d.sheets.Scoring) + '</div>' +
             '<div class="stack"><div class="card"><h2>Records</h2>' + table(d.sheets.Records.slice(1), d.sheets.Records[0].map((h, i) => h || (i === 2 ? 'Mark' : ''))) +
             '<p class="small muted">More record holders are listed in Article XIII of the Constitution.</p></div>' +
             (retired.length ? '<div class="card"><h2>Retired</h2>' + table(retired.map(r => [r[0], r[1], r[2] ? r[2] + '%' : '', r[4] + '-' + r[5]]), ['Owner', 'Score', 'Win %', 'W-L']) + '</div>' : '') +
             '</div></div>' + source(d);
-        return { html, title: 'Dynasty Rankings' };
+        const after = root => { inSeason(d, lg).then(h => { const el = root.querySelector('#inseason'); if (el && el.isConnected) el.innerHTML = h; }).catch(() => {}); };
+        return { html, after, title: 'Dynasty Rankings' };
+    }
+
+    // ----- the in-season number: not official -----
+    // The official score is left exactly as the sheet has it. This adds only what this season has settled so far:
+    //   in season = official + (points for locked items) / (the owner's seasons) + (new win % - the sheet's win %)
+    // Point values are read from the Scoring sheet by label and columns are found by heading. (Change log 020.)
+    async function inSeason(d, lg) {
+        const R = d.sheets.Rankings, stamp = /^Updated:\s*Start of\s+(\d{4})\s+Season/i.exec(R[0][0] || '');
+        if (!lg || !stamp || String(stamp[1]) !== String(lg.season) || !lg.playoffStart || !lg.playoffTeams) return '';   // shows only while the sheet holds this season's starting numbers
+        const head = R[1], col = {};
+        ['Owner', 'Dynasty Ranking Score', 'Win %', 'Wins', 'Losses', 'Current Season', 'Seasons missed before entering'].forEach(n => { col[n] = head.indexOf(n); });
+        if (Object.keys(col).some(n => col[n] < 0)) return '';
+        const value = re => { const r = d.sheets.Scoring.find(x => re.test(String(x[0]).replace(/\s+/g, ' '))); const v = r ? parseFloat(r[1]) : NaN; return isNaN(v) ? null : v; };
+        const ITEMS = { div: ['Division won', value(/^Division Win/i)], po: ['Playoffs made', value(/^Make Playoffs/i)], first: ['Point leader', value(/^Point Leader/i)],
+            second: ['Second in points', value(/^Second in Points/i)], lastPts: ['Last in points', value(/^Last in Points/i)] };
+        if (Object.keys(ITEMS).some(k => ITEMS[k][1] === null)) return '';
+        const lastReg = lg.playoffStart - 1, done = lg.status === 'complete' ? lastReg : Math.max(0, Math.min(lg.week - 1, lastReg)), left = lastReg - done;
+        const weeks = await Promise.all(Array.from({ length: done }, (_, i) => Sleeper.week(i + 1)));
+        const S = {};
+        lg.teams.forEach(t => { S[t.rid] = { t, w: 0, l: 0, tie: 0, pf: 0, got: [] }; });
+        weeks.forEach(wk => wk.games.forEach(g => {
+            if (g.sides.length !== 2) return;
+            const a = S[g.sides[0].rid], b = S[g.sides[1].rid], ap = g.sides[0].pts, bp = g.sides[1].pts;
+            if (!a || !b) return;
+            a.pf += ap; b.pf += bp;
+            if (ap > bp) { a.w++; b.l++; } else if (bp > ap) { b.w++; a.l++; } else { a.tie++; b.tie++; }
+        }));
+        const all = Object.keys(S).map(k => S[k]), v = x => x.w + x.tie / 2;
+        if (left <= 0) {                                    // regular season over: seeded as Article IX has it
+            const by = (a, b) => v(b) - v(a) || b.pf - a.pf;
+            const divs = Array.from(new Set(all.map(x => x.t.div))).filter(Boolean);
+            const winners = divs.map(dv => all.filter(x => x.t.div === dv).sort(by)[0]);
+            winners.forEach(x => x.got.push('div'));
+            winners.slice().sort(by).concat(all.filter(x => winners.indexOf(x) < 0).sort(by)).slice(0, lg.playoffTeams).forEach(x => x.got.push('po'));
+            const pf = all.slice().sort((a, b) => b.pf - a.pf);
+            pf[0].got.push('first'); pf[1].got.push('second'); pf[pf.length - 1].got.push('lastPts');
+        } else all.forEach(x => {                           // before that: only what wins alone have settled; level on wins is not settled
+            const wonDiv = !!x.t.div && all.every(y => y === x || y.t.div !== x.t.div || v(x) > v(y) + left);
+            const ahead = all.filter(y => y !== x && v(y) + left >= v(x));
+            let places = ahead.length;
+            Array.from(new Set(all.map(y => y.t.div))).filter(dv => dv && dv !== x.t.div).forEach(dv => { if (!ahead.some(y => y.t.div === dv)) places++; });   // that division's winner still takes a place
+            if (wonDiv) x.got.push('div');
+            if (wonDiv || places < lg.playoffTeams) x.got.push('po');
+        });
+        const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''), n = x => parseFloat(x) || 0, r2 = x => Math.round(x * 100) / 100;
+        const missing = [];
+        const rows = R.slice(2).filter(r => r[col.Owner]).map(r => {
+            const x = all.find(y => norm(y.t.owner) === norm(r[col.Owner]));
+            const seasons = n(r[col['Current Season']]) - n(r[col['Seasons missed before entering']]);
+            if (!x || seasons < 1) { missing.push(r[col.Owner]); return null; }
+            const start = n(r[col['Dynasty Ranking Score']]), sw = n(r[col.Wins]), sl = n(r[col.Losses]), games = x.w + x.l + x.tie;
+            const pct = Math.round((sw + v(x)) / (sw + sl + games) * 100), pctWas = n(r[col['Win %']]);
+            const pts = x.got.reduce((t, k) => t + ITEMS[k][1], 0);
+            const now = r2(start + pts / seasons + (pct - pctWas));
+            return { owner: r[col.Owner], start, now, change: r2(now - start), so: [x.w + '-' + x.l + (x.tie ? '-' + x.tie : ''), 'win % ' + pctWas + ' to ' + pct]
+                .concat(x.got.map(k => ITEMS[k][0] + ' ' + (ITEMS[k][1] > 0 ? '+' : '') + ITEMS[k][1])).join(' · ') };
+        }).filter(Boolean).sort((a, b) => b.now - a.now);
+        if (!rows.length) return '';
+        const f = x => (Math.round(x * 100) / 100).toFixed(2).replace(/\.00$/, ''), sign = x => (x > 0 ? '+' : '') + f(x);
+        return '<div class="card block"><div class="card-head"><h2>In season</h2><span class="tag">Not official</span></div>' +
+            '<p class="small muted">The official score above is the commissioner\'s sheet as it stood at the start of the ' + esc(lg.season) + ' season, and it is what counts. ' +
+            'This is the same calculation with this season added as results become certain: win percentage after each regular-season week, and a division title or playoff place once it is clinched on wins. ' +
+            'The points titles are added when week ' + lastReg + ' ends. An item\'s points are divided by the owner\'s seasons, as in the sheet. ' +
+            'Everything decided in the playoffs, and the record and longevity bonuses, are added by the commissioner at season end.</p>' +
+            '<div class="scroll"><table><thead><tr><th>#</th><th>Team</th><th class="num">Start of season</th><th class="num">In season</th><th class="num">Change</th><th style="padding-left:28px">This season so far</th></tr></thead><tbody>' +
+            rows.map((x, i) => '<tr><td class="rank">' + (i + 1) + '</td><td>' + teamCell(lg, x.owner) + '</td><td class="num">' + f(x.start) + '</td><td class="num big">' + f(x.now) +
+                '</td><td class="num">' + sign(x.change) + '</td><td class="small" style="padding-left:28px">' + esc(x.so) + '</td></tr>').join('') + '</tbody></table></div>' +
+            (missing.length ? '<p class="small muted">Not worked out for: ' + esc(missing.join(', ')) + ' (no matching team on Sleeper).</p>' : '') + '</div>';
     }
 
     // ----- Drop Points -----
