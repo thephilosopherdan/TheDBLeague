@@ -1,70 +1,75 @@
 {
- "generated_at": "2026-12-10T12:10:32.256Z",
+ "generated_at": "2026-12-11T07:24:22.993Z",
  "location": "Hanover, MA",
  "weather": {
-  "date": "2026-12-10",
-  "high_f": 46,
-  "low_f": 31,
-  "precip_chance_pct": 2,
-  "summary": "Fog",
+  "date": "2026-12-11",
+  "high_f": 42,
+  "low_f": 33,
+  "precip_chance_pct": 6,
+  "summary": "Cloudy",
   "afternoon": [
    {
     "hour": "08:00",
-    "temp_f": 32,
-    "precip_chance_pct": 0
+    "temp_f": 36,
+    "precip_chance_pct": 3
    },
    {
     "hour": "09:00",
-    "temp_f": 36,
-    "precip_chance_pct": 0
+    "temp_f": 37,
+    "precip_chance_pct": 3
    },
    {
     "hour": "10:00",
-    "temp_f": 40,
-    "precip_chance_pct": 0
+    "temp_f": 39,
+    "precip_chance_pct": 6
    },
    {
     "hour": "11:00",
-    "temp_f": 44,
-    "precip_chance_pct": 0
+    "temp_f": 38,
+    "precip_chance_pct": 6
    },
    {
     "hour": "12:00",
-    "temp_f": 45,
-    "precip_chance_pct": 0
+    "temp_f": 41,
+    "precip_chance_pct": 4
    },
    {
     "hour": "16:00",
-    "temp_f": 41,
-    "precip_chance_pct": 1
+    "temp_f": 40,
+    "precip_chance_pct": 3
    },
    {
     "hour": "17:00",
-    "temp_f": 39,
-    "precip_chance_pct": 1
+    "temp_f": 37,
+    "precip_chance_pct": 3
    },
    {
     "hour": "18:00",
-    "temp_f": 37,
-    "precip_chance_pct": 1
+    "temp_f": 35,
+    "precip_chance_pct": 3
    },
    {
     "hour": "19:00",
-    "temp_f": 37,
-    "precip_chance_pct": 1
+    "temp_f": 35,
+    "precip_chance_pct": 3
    }
   ]
  },
  "boston": {
-  "last_night": [],
-  "today": [
+  "last_night": [
    {
     "league": "NFL",
-    "line": "MIN at NE, 8:15 PM"
+    "line": "MIN 10, NE 9 (F)"
    },
    {
     "league": "NHL",
-    "line": "BOS at TB, 7:00 PM"
+    "line": "BOS 5, TB 1 (F)"
+   }
+  ],
+  "today": [
+   {
+    "league": "NBA",
+    "line": "SA at BOS, 8:00 PM"
    }
   ]
  },
@@ -79,8 +84,8 @@
     "opponent_owner": "melissanicholle",
     "opponent_team": "Belgian Tripel Mama",
     "opponent_record": "5-8",
-    "opponent_projected": 97.5,
-    "projected": 150.1
+    "opponent_projected": 120.5,
+    "projected": 148.8
    },
    {
     "owner": "Melissa",
@@ -89,8 +94,8 @@
     "opponent_owner": "philosopherdan",
     "opponent_team": "South Shore Dirty Dawgs",
     "opponent_record": "9-4",
-    "opponent_projected": 150.1,
-    "projected": 97.5
+    "opponent_projected": 148.8,
+    "projected": 120.5
    },
    {
     "owner": "Theo",
@@ -99,8 +104,8 @@
     "opponent_owner": "tpatuto",
     "opponent_team": "Vermont Maple Baddies",
     "opponent_record": "10-3",
-    "opponent_projected": 146.1,
-    "projected": 106.9
+    "opponent_projected": 147.1,
+    "projected": 127.9
    }
   ],
   "lineup_alarm": [
