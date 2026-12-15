@@ -147,6 +147,9 @@ const Docs = (() => {
         }));
         const all = Object.keys(S).map(k => S[k]), v = x => x.w + x.tie / 2;
         if (left <= 0) {                                    // regular season over: seeded as Article IX has it
+            // Points: Sleeper's standings total, which carries any correction the commissioner has entered (his record beats the weekly scores).
+            // If the two are far apart the standings total is not a regular-season figure, so the weekly scores are used instead.
+            all.forEach(x => { if (Math.abs(x.t.pf - x.pf) < 50) x.pf = x.t.pf; });
             const by = (a, b) => v(b) - v(a) || b.pf - a.pf;
             const divs = Array.from(new Set(all.map(x => x.t.div))).filter(Boolean);
             const winners = divs.map(dv => all.filter(x => x.t.div === dv).sort(by)[0]);
