@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-17T17:27:31.466Z",
+ "generated_at": "2026-12-17T21:38:57.019Z",
  "location": "Hanover, MA",
  "weather": {
   "date": "2026-12-17",
-  "high_f": 40,
+  "high_f": 43,
   "low_f": 32,
   "precip_chance_pct": 0,
   "summary": "Cloudy",
@@ -25,32 +25,32 @@
    },
    {
     "hour": "11:00",
-    "temp_f": 37,
-    "precip_chance_pct": 0
-   },
-   {
-    "hour": "12:00",
     "temp_f": 39,
     "precip_chance_pct": 0
    },
    {
+    "hour": "12:00",
+    "temp_f": 41,
+    "precip_chance_pct": 0
+   },
+   {
     "hour": "16:00",
-    "temp_f": 38,
+    "temp_f": 39,
     "precip_chance_pct": 0
    },
    {
     "hour": "17:00",
-    "temp_f": 35,
+    "temp_f": 37,
     "precip_chance_pct": 0
    },
    {
     "hour": "18:00",
-    "temp_f": 34,
+    "temp_f": 35,
     "precip_chance_pct": 0
    },
    {
     "hour": "19:00",
-    "temp_f": 33,
+    "temp_f": 34,
     "precip_chance_pct": 0
    }
   ]
@@ -80,8 +80,8 @@
     "opponent_owner": "SquirtleSquad187",
     "opponent_team": "Warren-G Regulators",
     "opponent_record": "8-6",
-    "opponent_projected": 133.2,
-    "projected": 147.7
+    "opponent_projected": 133.3,
+    "projected": 148.1
    },
    {
     "owner": "Melissa",
@@ -91,7 +91,7 @@
     "opponent_team": "Reno Deputies",
     "opponent_record": "7-7",
     "opponent_projected": 132.1,
-    "projected": 122.4
+    "projected": 123
    },
    {
     "owner": "Theo",
@@ -100,8 +100,8 @@
     "opponent_owner": "MattMcColgan",
     "opponent_team": "Brotherly Love Broskis",
     "opponent_record": "1-13",
-    "opponent_projected": 109.8,
-    "projected": 129.9
+    "opponent_projected": 104.9,
+    "projected": 129.7
    }
   ],
   "lineup_alarm": [
