@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T19:13:34.992Z",
+ "generated_at": "2026-12-17T01:40:05.341Z",
  "location": "Hanover, MA",
  "weather": {
   "date": "2026-12-16",
@@ -35,23 +35,23 @@
    },
    {
     "hour": "16:00",
-    "temp_f": 40,
-    "precip_chance_pct": 48
+    "temp_f": 41,
+    "precip_chance_pct": 36
    },
    {
     "hour": "17:00",
-    "temp_f": 39,
-    "precip_chance_pct": 56
+    "temp_f": 37,
+    "precip_chance_pct": 64
    },
    {
     "hour": "18:00",
     "temp_f": 38,
-    "precip_chance_pct": 35
+    "precip_chance_pct": 66
    },
    {
     "hour": "19:00",
-    "temp_f": 36,
-    "precip_chance_pct": 30
+    "temp_f": 37,
+    "precip_chance_pct": 33
    }
   ]
  },
@@ -66,6 +66,10 @@
    {
     "league": "NBA",
     "line": "WSH at BOS, 7:00 PM"
+   },
+   {
+    "league": "NHL",
+    "line": "STL at BOS, 7:00 PM"
    }
   ]
  },
@@ -80,8 +84,8 @@
     "opponent_owner": "SquirtleSquad187",
     "opponent_team": "Warren-G Regulators",
     "opponent_record": "8-6",
-    "opponent_projected": 131.4,
-    "projected": 134.5
+    "opponent_projected": 133.3,
+    "projected": 148
    },
    {
     "owner": "Melissa",
@@ -90,8 +94,8 @@
     "opponent_owner": "ryguy5188",
     "opponent_team": "Reno Deputies",
     "opponent_record": "7-7",
-    "opponent_projected": 132.3,
-    "projected": 118.4
+    "opponent_projected": 132.2,
+    "projected": 119.3
    },
    {
     "owner": "Theo",
@@ -100,11 +104,25 @@
     "opponent_owner": "MattMcColgan",
     "opponent_team": "Brotherly Love Broskis",
     "opponent_record": "1-13",
-    "opponent_projected": 110.2,
-    "projected": 129.2
+    "opponent_projected": 109.9,
+    "projected": 129.3
    }
   ],
   "lineup_alarm": [
+   {
+    "owner": "Dan",
+    "league": "DB",
+    "player": "Jahmyr Gibbs",
+    "position": "RB",
+    "status": "Questionable"
+   },
+   {
+    "owner": "Dan",
+    "league": "ITC",
+    "player": "Brock Bowers",
+    "position": "TE",
+    "status": "Questionable"
+   },
    {
     "owner": "Dan",
     "league": "ITC",
