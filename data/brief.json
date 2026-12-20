@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-20T14:59:02.823Z",
+ "generated_at": "2026-12-20T19:06:34.768Z",
  "location": "Hanover, MA",
  "weather": {
   "date": "2026-12-20",
-  "high_f": 37,
+  "high_f": 38,
   "low_f": 31,
-  "precip_chance_pct": 3,
+  "precip_chance_pct": 5,
   "summary": "Cloudy",
   "afternoon": [
    {
@@ -15,28 +15,28 @@
    },
    {
     "hour": "09:00",
-    "temp_f": 31,
+    "temp_f": 32,
     "precip_chance_pct": 0
    },
    {
     "hour": "10:00",
-    "temp_f": 32,
+    "temp_f": 33,
     "precip_chance_pct": 0
    },
    {
     "hour": "11:00",
-    "temp_f": 32,
+    "temp_f": 34,
     "precip_chance_pct": 0
    },
    {
     "hour": "12:00",
-    "temp_f": 34,
+    "temp_f": 35,
     "precip_chance_pct": 0
    },
    {
     "hour": "16:00",
-    "temp_f": 34,
-    "precip_chance_pct": 2
+    "temp_f": 35,
+    "precip_chance_pct": 5
    },
    {
     "hour": "17:00",
@@ -46,12 +46,12 @@
    {
     "hour": "18:00",
     "temp_f": 32,
-    "precip_chance_pct": 1
+    "precip_chance_pct": 2
    },
    {
     "hour": "19:00",
     "temp_f": 32,
-    "precip_chance_pct": 0
+    "precip_chance_pct": 1
    }
   ]
  },
@@ -84,8 +84,8 @@
     "opponent_owner": "SquirtleSquad187",
     "opponent_team": "Warren-G Regulators",
     "opponent_record": "8-6",
-    "opponent_projected": 150.1,
-    "projected": 149.7
+    "opponent_projected": 150.7,
+    "projected": 148.6
    },
    {
     "owner": "Melissa",
@@ -94,8 +94,8 @@
     "opponent_owner": "ryguy5188",
     "opponent_team": "Reno Deputies",
     "opponent_record": "7-7",
-    "opponent_projected": 132.9,
-    "projected": 133
+    "opponent_projected": 132.7,
+    "projected": 133.4
    },
    {
     "owner": "Theo",
@@ -104,11 +104,18 @@
     "opponent_owner": "MattMcColgan",
     "opponent_team": "Brotherly Love Broskis",
     "opponent_record": "1-13",
-    "opponent_projected": 104.6,
-    "projected": 131.8
+    "opponent_projected": 104.9,
+    "projected": 132.5
    }
   ],
   "lineup_alarm": [
+   {
+    "owner": "Dan",
+    "league": "ITC",
+    "player": "Carnell Tate",
+    "position": "WR",
+    "status": "Questionable"
+   },
    {
     "owner": "Dan",
     "league": "ITC",
