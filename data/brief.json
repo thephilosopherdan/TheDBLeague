@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T23:39:25.849Z",
+ "generated_at": "2026-12-20T02:55:10.110Z",
  "location": "Hanover, MA",
  "weather": {
   "date": "2026-12-19",
@@ -50,7 +50,7 @@
    },
    {
     "hour": "19:00",
-    "temp_f": 33,
+    "temp_f": 32,
     "precip_chance_pct": 0
    }
   ]
@@ -68,6 +68,10 @@
   ],
   "today": [
    {
+    "league": "NBA",
+    "line": "DET at BOS, 8:00 PM"
+   },
+   {
     "league": "NHL",
     "line": "PHI at BOS, 1:00 PM"
    }
@@ -84,7 +88,7 @@
     "opponent_owner": "SquirtleSquad187",
     "opponent_team": "Warren-G Regulators",
     "opponent_record": "8-6",
-    "opponent_projected": 150.8,
+    "opponent_projected": 150.7,
     "projected": 149.1
    },
    {
@@ -94,7 +98,7 @@
     "opponent_owner": "ryguy5188",
     "opponent_team": "Reno Deputies",
     "opponent_record": "7-7",
-    "opponent_projected": 132.5,
+    "opponent_projected": 132.7,
     "projected": 132.8
    },
    {
@@ -104,8 +108,8 @@
     "opponent_owner": "MattMcColgan",
     "opponent_team": "Brotherly Love Broskis",
     "opponent_record": "1-13",
-    "opponent_projected": 104.7,
-    "projected": 131.5
+    "opponent_projected": 104.4,
+    "projected": 132
    }
   ],
   "lineup_alarm": [
