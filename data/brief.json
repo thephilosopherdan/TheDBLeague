@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-20T19:06:34.768Z",
+ "generated_at": "2026-12-21T00:03:22.127Z",
  "location": "Hanover, MA",
  "weather": {
   "date": "2026-12-20",
   "high_f": 38,
   "low_f": 31,
-  "precip_chance_pct": 5,
+  "precip_chance_pct": 1,
   "summary": "Cloudy",
   "afternoon": [
    {
@@ -36,22 +36,22 @@
    {
     "hour": "16:00",
     "temp_f": 35,
-    "precip_chance_pct": 5
+    "precip_chance_pct": 0
    },
    {
     "hour": "17:00",
-    "temp_f": 32,
-    "precip_chance_pct": 1
+    "temp_f": 33,
+    "precip_chance_pct": 0
    },
    {
     "hour": "18:00",
     "temp_f": 32,
-    "precip_chance_pct": 2
+    "precip_chance_pct": 0
    },
    {
     "hour": "19:00",
     "temp_f": 32,
-    "precip_chance_pct": 1
+    "precip_chance_pct": 0
    }
   ]
  },
@@ -59,17 +59,13 @@
   "last_night": [
    {
     "league": "NHL",
-    "line": "NJ 5, BOS 2 (F)"
+    "line": "PHI 4, BOS 1 (F)"
    }
   ],
   "today": [
    {
     "league": "NBA",
     "line": "DET at BOS, 8:00 PM"
-   },
-   {
-    "league": "NHL",
-    "line": "PHI at BOS, 1:00 PM"
    }
   ]
  },
@@ -84,8 +80,8 @@
     "opponent_owner": "SquirtleSquad187",
     "opponent_team": "Warren-G Regulators",
     "opponent_record": "8-6",
-    "opponent_projected": 150.7,
-    "projected": 148.6
+    "opponent_projected": 151.1,
+    "projected": 148.9
    },
    {
     "owner": "Melissa",
@@ -94,8 +90,8 @@
     "opponent_owner": "ryguy5188",
     "opponent_team": "Reno Deputies",
     "opponent_record": "7-7",
-    "opponent_projected": 132.7,
-    "projected": 133.4
+    "opponent_projected": 132.8,
+    "projected": 133.5
    },
    {
     "owner": "Theo",
@@ -105,16 +101,23 @@
     "opponent_team": "Brotherly Love Broskis",
     "opponent_record": "1-13",
     "opponent_projected": 104.9,
-    "projected": 132.5
+    "projected": 132.7
    }
   ],
   "lineup_alarm": [
    {
     "owner": "Dan",
+    "league": "DB",
+    "player": "Bijan Robinson",
+    "position": "RB",
+    "status": "Questionable"
+   },
+   {
+    "owner": "Dan",
     "league": "ITC",
     "player": "Carnell Tate",
     "position": "WR",
-    "status": "Questionable"
+    "status": "Out"
    },
    {
     "owner": "Dan",
