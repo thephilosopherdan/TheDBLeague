@@ -1,57 +1,57 @@
 {
- "generated_at": "2026-12-23T00:54:24.513Z",
+ "generated_at": "2026-12-23T09:23:43.130Z",
  "location": "Hanover, MA",
  "weather": {
-  "date": "2026-12-22",
-  "high_f": 43,
-  "low_f": 32,
-  "precip_chance_pct": 0,
-  "summary": "Clear",
+  "date": "2026-12-23",
+  "high_f": 50,
+  "low_f": 27,
+  "precip_chance_pct": 5,
+  "summary": "Cloudy",
   "afternoon": [
    {
     "hour": "08:00",
-    "temp_f": 32,
+    "temp_f": 30,
     "precip_chance_pct": 0
    },
    {
     "hour": "09:00",
-    "temp_f": 36,
-    "precip_chance_pct": 0
+    "temp_f": 35,
+    "precip_chance_pct": 1
    },
    {
     "hour": "10:00",
-    "temp_f": 39,
-    "precip_chance_pct": 0
+    "temp_f": 40,
+    "precip_chance_pct": 2
    },
    {
     "hour": "11:00",
     "temp_f": 41,
-    "precip_chance_pct": 0
+    "precip_chance_pct": 2
    },
    {
     "hour": "12:00",
     "temp_f": 42,
-    "precip_chance_pct": 0
+    "precip_chance_pct": 2
    },
    {
     "hour": "16:00",
-    "temp_f": 39,
-    "precip_chance_pct": 0
+    "temp_f": 48,
+    "precip_chance_pct": 2
    },
    {
     "hour": "17:00",
-    "temp_f": 35,
-    "precip_chance_pct": 0
+    "temp_f": 47,
+    "precip_chance_pct": 2
    },
    {
     "hour": "18:00",
-    "temp_f": 33,
-    "precip_chance_pct": 0
+    "temp_f": 47,
+    "precip_chance_pct": 2
    },
    {
     "hour": "19:00",
-    "temp_f": 32,
-    "precip_chance_pct": 0
+    "temp_f": 46,
+    "precip_chance_pct": 3
    }
   ]
  },
@@ -60,16 +60,16 @@
    {
     "league": "NFL",
     "line": "NE 23, KC 20 (F)"
+   },
+   {
+    "league": "NHL",
+    "line": "NYI 5, BOS 2 (F)"
    }
   ],
   "today": [
    {
     "league": "NBA",
     "line": "POR at BOS, 7:30 PM"
-   },
-   {
-    "league": "NHL",
-    "line": "BOS at NYI, 7:00 PM"
    }
   ]
  },
@@ -81,21 +81,21 @@
     "owner": "Dan",
     "team": "South Shore Dirty Dawgs",
     "record": "10-5",
-    "opponent_owner": "tpatuto",
-    "opponent_team": "Vermont Maple Baddies",
-    "opponent_record": "11-4",
-    "opponent_projected": 127.6,
+    "opponent_owner": "Tutes1173",
+    "opponent_team": "North End Cannolis ",
+    "opponent_record": "12-3",
+    "opponent_projected": 145.6,
     "projected": 161.3
    },
    {
     "owner": "Melissa",
     "team": "Belgian Tripel Mama",
     "record": "7-8",
-    "opponent_owner": "SquirtleSquad187",
-    "opponent_team": "Warren-G Regulators",
-    "opponent_record": "8-7",
-    "opponent_projected": 146.3,
-    "projected": 127
+    "opponent_owner": "tpatuto",
+    "opponent_team": "Vermont Maple Baddies",
+    "opponent_record": "11-4",
+    "opponent_projected": 127.6,
+    "projected": 127.1
    },
    {
     "owner": "Theo",
@@ -104,7 +104,7 @@
     "opponent_owner": "jmccolgan",
     "opponent_team": "Windy City Wankers",
     "opponent_record": "3-12",
-    "opponent_projected": 109,
+    "opponent_projected": 109.1,
     "projected": 129.7
    }
   ],
@@ -121,14 +121,7 @@
     "league": "ITC",
     "player": "Carnell Tate",
     "position": "WR",
-    "status": "Out"
-   },
-   {
-    "owner": "Dan",
-    "league": "ITC",
-    "player": "Mike Evans",
-    "position": "WR",
-    "status": "Out"
+    "status": "Questionable"
    }
   ]
  }
