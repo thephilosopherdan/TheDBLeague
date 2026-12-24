@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-23T18:27:16.276Z",
+ "generated_at": "2026-12-24T01:01:43.077Z",
  "location": "Hanover, MA",
  "weather": {
   "date": "2026-12-23",
-  "high_f": 51,
+  "high_f": 53,
   "low_f": 28,
   "precip_chance_pct": 3,
   "summary": "Cloudy",
@@ -35,22 +35,22 @@
    },
    {
     "hour": "16:00",
-    "temp_f": 47,
+    "temp_f": 50,
     "precip_chance_pct": 1
    },
    {
     "hour": "17:00",
-    "temp_f": 44,
+    "temp_f": 48,
     "precip_chance_pct": 1
    },
    {
     "hour": "18:00",
-    "temp_f": 43,
+    "temp_f": 47,
     "precip_chance_pct": 1
    },
    {
     "hour": "19:00",
-    "temp_f": 43,
+    "temp_f": 46,
     "precip_chance_pct": 1
    }
   ]
@@ -81,7 +81,7 @@
     "opponent_team": "North End Cannolis ",
     "opponent_record": "12-3",
     "opponent_projected": 145.6,
-    "projected": 161.2
+    "projected": 161.1
    },
    {
     "owner": "Melissa",
@@ -90,8 +90,8 @@
     "opponent_owner": "tpatuto",
     "opponent_team": "Vermont Maple Baddies",
     "opponent_record": "11-4",
-    "opponent_projected": 137.2,
-    "projected": 127.3
+    "opponent_projected": 126.7,
+    "projected": 128
    },
    {
     "owner": "Theo",
@@ -100,8 +100,8 @@
     "opponent_owner": "jmccolgan",
     "opponent_team": "Windy City Wankers",
     "opponent_record": "3-12",
-    "opponent_projected": 108.8,
-    "projected": 129.8
+    "opponent_projected": 109.2,
+    "projected": 129
    }
   ],
   "lineup_alarm": [
@@ -110,6 +110,13 @@
     "league": "DB",
     "player": "Bijan Robinson",
     "position": "RB",
+    "status": "Questionable"
+   },
+   {
+    "owner": "Dan",
+    "league": "ITC",
+    "player": "Brock Bowers",
+    "position": "TE",
     "status": "Questionable"
    },
    {
