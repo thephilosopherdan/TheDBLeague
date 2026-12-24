@@ -1,73 +1,72 @@
 {
- "generated_at": "2026-12-24T01:01:43.077Z",
+ "generated_at": "2026-12-24T09:39:53.653Z",
  "location": "Hanover, MA",
  "weather": {
-  "date": "2026-12-23",
-  "high_f": 53,
-  "low_f": 28,
-  "precip_chance_pct": 3,
-  "summary": "Cloudy",
+  "date": "2026-12-24",
+  "high_f": 61,
+  "low_f": 53,
+  "precip_chance_pct": 100,
+  "summary": "Heavy rain",
   "afternoon": [
    {
     "hour": "08:00",
-    "temp_f": 35,
-    "precip_chance_pct": 0
+    "temp_f": 57,
+    "precip_chance_pct": 24
    },
    {
     "hour": "09:00",
-    "temp_f": 40,
-    "precip_chance_pct": 0
+    "temp_f": 58,
+    "precip_chance_pct": 37
    },
    {
     "hour": "10:00",
-    "temp_f": 45,
-    "precip_chance_pct": 0
+    "temp_f": 59,
+    "precip_chance_pct": 50
    },
    {
     "hour": "11:00",
-    "temp_f": 46,
-    "precip_chance_pct": 1
+    "temp_f": 59,
+    "precip_chance_pct": 69
    },
    {
     "hour": "12:00",
-    "temp_f": 49,
-    "precip_chance_pct": 1
+    "temp_f": 58,
+    "precip_chance_pct": 89
    },
    {
     "hour": "16:00",
-    "temp_f": 50,
-    "precip_chance_pct": 1
+    "temp_f": 57,
+    "precip_chance_pct": 100
    },
    {
     "hour": "17:00",
-    "temp_f": 48,
-    "precip_chance_pct": 1
+    "temp_f": 58,
+    "precip_chance_pct": 100
    },
    {
     "hour": "18:00",
-    "temp_f": 47,
-    "precip_chance_pct": 1
+    "temp_f": 59,
+    "precip_chance_pct": 100
    },
    {
     "hour": "19:00",
-    "temp_f": 46,
-    "precip_chance_pct": 1
+    "temp_f": 60,
+    "precip_chance_pct": 100
    }
   ]
  },
  "boston": {
   "last_night": [
    {
+    "league": "NBA",
+    "line": "BOS 107, POR 104 (F)"
+   },
+   {
     "league": "NHL",
     "line": "NYI 5, BOS 2 (F)"
    }
   ],
-  "today": [
-   {
-    "league": "NBA",
-    "line": "POR at BOS, 7:30 PM"
-   }
-  ]
+  "today": []
  },
  "fantasy": {
   "week": 16,
@@ -80,8 +79,8 @@
     "opponent_owner": "Tutes1173",
     "opponent_team": "North End Cannolis ",
     "opponent_record": "12-3",
-    "opponent_projected": 145.6,
-    "projected": 161.1
+    "opponent_projected": 145.7,
+    "projected": 161.2
    },
    {
     "owner": "Melissa",
@@ -90,8 +89,8 @@
     "opponent_owner": "tpatuto",
     "opponent_team": "Vermont Maple Baddies",
     "opponent_record": "11-4",
-    "opponent_projected": 126.7,
-    "projected": 128
+    "opponent_projected": 138.6,
+    "projected": 127.9
    },
    {
     "owner": "Theo",
@@ -100,8 +99,8 @@
     "opponent_owner": "jmccolgan",
     "opponent_team": "Windy City Wankers",
     "opponent_record": "3-12",
-    "opponent_projected": 109.2,
-    "projected": 129
+    "opponent_projected": 109.6,
+    "projected": 129.7
    }
   ],
   "lineup_alarm": [
