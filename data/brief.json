@@ -1,46 +1,46 @@
 {
- "generated_at": "2026-12-24T09:39:53.653Z",
+ "generated_at": "2026-12-24T18:05:46.914Z",
  "location": "Hanover, MA",
  "weather": {
   "date": "2026-12-24",
   "high_f": 61,
   "low_f": 53,
   "precip_chance_pct": 100,
-  "summary": "Heavy rain",
+  "summary": "Rain",
   "afternoon": [
    {
     "hour": "08:00",
-    "temp_f": 57,
-    "precip_chance_pct": 24
+    "temp_f": 59,
+    "precip_chance_pct": 29
    },
    {
     "hour": "09:00",
-    "temp_f": 58,
-    "precip_chance_pct": 37
+    "temp_f": 60,
+    "precip_chance_pct": 40
    },
    {
     "hour": "10:00",
     "temp_f": 59,
-    "precip_chance_pct": 50
+    "precip_chance_pct": 48
    },
    {
     "hour": "11:00",
-    "temp_f": 59,
-    "precip_chance_pct": 69
+    "temp_f": 61,
+    "precip_chance_pct": 45
    },
    {
     "hour": "12:00",
-    "temp_f": 58,
-    "precip_chance_pct": 89
+    "temp_f": 60,
+    "precip_chance_pct": 81
    },
    {
     "hour": "16:00",
-    "temp_f": 57,
+    "temp_f": 59,
     "precip_chance_pct": 100
    },
    {
     "hour": "17:00",
-    "temp_f": 58,
+    "temp_f": 59,
     "precip_chance_pct": 100
    },
    {
@@ -50,7 +50,7 @@
    },
    {
     "hour": "19:00",
-    "temp_f": 60,
+    "temp_f": 59,
     "precip_chance_pct": 100
    }
   ]
@@ -60,10 +60,6 @@
    {
     "league": "NBA",
     "line": "BOS 107, POR 104 (F)"
-   },
-   {
-    "league": "NHL",
-    "line": "NYI 5, BOS 2 (F)"
    }
   ],
   "today": []
@@ -80,7 +76,7 @@
     "opponent_team": "North End Cannolis ",
     "opponent_record": "12-3",
     "opponent_projected": 145.7,
-    "projected": 161.2
+    "projected": 160.8
    },
    {
     "owner": "Melissa",
@@ -89,8 +85,8 @@
     "opponent_owner": "tpatuto",
     "opponent_team": "Vermont Maple Baddies",
     "opponent_record": "11-4",
-    "opponent_projected": 138.6,
-    "projected": 127.9
+    "opponent_projected": 138.7,
+    "projected": 127.8
    },
    {
     "owner": "Theo",
@@ -99,8 +95,8 @@
     "opponent_owner": "jmccolgan",
     "opponent_team": "Windy City Wankers",
     "opponent_record": "3-12",
-    "opponent_projected": 109.6,
-    "projected": 129.7
+    "opponent_projected": 109,
+    "projected": 129.5
    }
   ],
   "lineup_alarm": [
