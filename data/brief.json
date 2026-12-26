@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T18:06:49.498Z",
+ "generated_at": "2026-12-26T00:45:55.580Z",
  "location": "Hanover, MA",
  "weather": {
   "date": "2026-12-25",
@@ -30,7 +30,7 @@
    },
    {
     "hour": "12:00",
-    "temp_f": 43,
+    "temp_f": 44,
     "precip_chance_pct": 19
    },
    {
@@ -40,27 +40,32 @@
    },
    {
     "hour": "17:00",
-    "temp_f": 35,
+    "temp_f": 37,
     "precip_chance_pct": 0
    },
    {
     "hour": "18:00",
-    "temp_f": 34,
+    "temp_f": 36,
     "precip_chance_pct": 0
    },
    {
     "hour": "19:00",
-    "temp_f": 33,
+    "temp_f": 35,
     "precip_chance_pct": 0
    }
   ]
  },
  "boston": {
-  "last_night": [],
-  "today": [
+  "last_night": [
    {
     "league": "NBA",
-    "line": "MIA at BOS, 2:30 PM"
+    "line": "BOS 131, MIA 85 (F)"
+   }
+  ],
+  "today": [
+   {
+    "league": "NHL",
+    "line": "NYI at BOS, 7:00 PM"
    }
   ]
  },
@@ -75,8 +80,8 @@
     "opponent_owner": "Tutes1173",
     "opponent_team": "North End Cannolis ",
     "opponent_record": "12-3",
-    "opponent_projected": 146.3,
-    "projected": 161
+    "opponent_projected": 135,
+    "projected": 146.6
    },
    {
     "owner": "Melissa",
@@ -85,8 +90,8 @@
     "opponent_owner": "tpatuto",
     "opponent_team": "Vermont Maple Baddies",
     "opponent_record": "11-4",
-    "opponent_projected": 137.8,
-    "projected": 128.9
+    "opponent_projected": 126.4,
+    "projected": 122.5
    },
    {
     "owner": "Theo",
@@ -95,8 +100,8 @@
     "opponent_owner": "jmccolgan",
     "opponent_team": "Windy City Wankers",
     "opponent_record": "3-12",
-    "opponent_projected": 98.3,
-    "projected": 129.6
+    "opponent_projected": 119.1,
+    "projected": 129.3
    }
   ],
   "lineup_alarm": [
@@ -105,14 +110,14 @@
     "league": "DB",
     "player": "Bijan Robinson",
     "position": "RB",
-    "status": "Questionable"
+    "status": "Out"
    },
    {
     "owner": "Dan",
     "league": "ITC",
     "player": "Carnell Tate",
     "position": "WR",
-    "status": "Questionable"
+    "status": "Out"
    }
   ]
  }
