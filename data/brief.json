@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-27T12:23:58.414Z",
+ "generated_at": "2026-12-27T19:19:31.671Z",
  "location": "Hanover, MA",
  "weather": {
   "date": "2026-12-27",
-  "high_f": 49,
-  "low_f": 33,
-  "precip_chance_pct": 5,
+  "high_f": 48,
+  "low_f": 32,
+  "precip_chance_pct": 3,
   "summary": "Cloudy",
   "afternoon": [
    {
     "hour": "08:00",
-    "temp_f": 34,
+    "temp_f": 33,
     "precip_chance_pct": 0
    },
    {
     "hour": "09:00",
-    "temp_f": 38,
+    "temp_f": 37,
     "precip_chance_pct": 0
    },
    {
@@ -26,32 +26,32 @@
    {
     "hour": "11:00",
     "temp_f": 45,
-    "precip_chance_pct": 1
+    "precip_chance_pct": 0
    },
    {
     "hour": "12:00",
-    "temp_f": 47,
-    "precip_chance_pct": 1
+    "temp_f": 48,
+    "precip_chance_pct": 0
    },
    {
     "hour": "16:00",
     "temp_f": 45,
-    "precip_chance_pct": 2
+    "precip_chance_pct": 1
    },
    {
     "hour": "17:00",
-    "temp_f": 43,
-    "precip_chance_pct": 3
+    "temp_f": 42,
+    "precip_chance_pct": 1
    },
    {
     "hour": "18:00",
     "temp_f": 41,
-    "precip_chance_pct": 2
+    "precip_chance_pct": 1
    },
    {
     "hour": "19:00",
     "temp_f": 40,
-    "precip_chance_pct": 2
+    "precip_chance_pct": 1
    }
   ]
  },
@@ -84,8 +84,8 @@
     "opponent_owner": "Tutes1173",
     "opponent_team": "North End Cannolis ",
     "opponent_record": "12-3",
-    "opponent_projected": 134.4,
-    "projected": 145.8
+    "opponent_projected": 134.6,
+    "projected": 146.2
    },
    {
     "owner": "Melissa",
@@ -95,7 +95,7 @@
     "opponent_team": "Vermont Maple Baddies",
     "opponent_record": "11-4",
     "opponent_projected": 134.8,
-    "projected": 116.2
+    "projected": 134.6
    },
    {
     "owner": "Theo",
@@ -104,8 +104,8 @@
     "opponent_owner": "jmccolgan",
     "opponent_team": "Windy City Wankers",
     "opponent_record": "3-12",
-    "opponent_projected": 118.2,
-    "projected": 129.6
+    "opponent_projected": 119.9,
+    "projected": 129.7
    }
   ],
   "lineup_alarm": [
