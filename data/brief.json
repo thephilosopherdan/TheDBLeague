@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T10:39:00.647Z",
+ "generated_at": "2026-12-28T21:50:02.373Z",
  "location": "Hanover, MA",
  "weather": {
   "date": "2026-12-28",
@@ -11,36 +11,36 @@
    {
     "hour": "08:00",
     "temp_f": 46,
-    "precip_chance_pct": 57
+    "precip_chance_pct": 85
    },
    {
     "hour": "09:00",
     "temp_f": 47,
-    "precip_chance_pct": 38
+    "precip_chance_pct": 63
    },
    {
     "hour": "10:00",
-    "temp_f": 49,
-    "precip_chance_pct": 43
+    "temp_f": 48,
+    "precip_chance_pct": 42
    },
    {
     "hour": "11:00",
-    "temp_f": 51,
-    "precip_chance_pct": 61
+    "temp_f": 49,
+    "precip_chance_pct": 65
    },
    {
     "hour": "12:00",
-    "temp_f": 52,
-    "precip_chance_pct": 100
+    "temp_f": 48,
+    "precip_chance_pct": 94
    },
    {
     "hour": "16:00",
-    "temp_f": 50,
+    "temp_f": 51,
     "precip_chance_pct": 100
    },
    {
     "hour": "17:00",
-    "temp_f": 50,
+    "temp_f": 51,
     "precip_chance_pct": 100
    },
    {
@@ -51,7 +51,7 @@
    {
     "hour": "19:00",
     "temp_f": 51,
-    "precip_chance_pct": 84
+    "precip_chance_pct": 91
    }
   ]
  },
