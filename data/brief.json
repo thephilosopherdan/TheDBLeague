@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-29T21:40:17.409Z",
+ "generated_at": "2026-12-30T04:15:12.309Z",
  "location": "Hanover, MA",
  "weather": {
   "date": "2026-12-29",
   "high_f": 52,
-  "low_f": 32,
+  "low_f": 33,
   "precip_chance_pct": 58,
   "summary": "Fog",
   "afternoon": [
@@ -40,17 +40,17 @@
    },
    {
     "hour": "17:00",
-    "temp_f": 38,
+    "temp_f": 39,
     "precip_chance_pct": 0
    },
    {
     "hour": "18:00",
-    "temp_f": 36,
+    "temp_f": 39,
     "precip_chance_pct": 0
    },
    {
     "hour": "19:00",
-    "temp_f": 35,
+    "temp_f": 38,
     "precip_chance_pct": 0
    }
   ]
@@ -62,7 +62,16 @@
     "line": "BOS 134, CLE 120 (F)"
    }
   ],
-  "today": []
+  "today": [
+   {
+    "league": "NBA",
+    "line": "BOS at CHI, 8:00 PM"
+   },
+   {
+    "league": "NHL",
+    "line": "EDM at BOS, 7:30 PM"
+   }
+  ]
  },
  "fantasy": {
   "week": 17,
@@ -75,8 +84,8 @@
     "opponent_owner": "melissanicholle",
     "opponent_team": "Belgian Tripel Mama",
     "opponent_record": "7-8",
-    "opponent_projected": 129.1,
-    "projected": 159
+    "opponent_projected": 127.9,
+    "projected": 156.2
    },
    {
     "owner": "Melissa",
@@ -85,8 +94,8 @@
     "opponent_owner": "philosopherdan",
     "opponent_team": "South Shore Dirty Dawgs",
     "opponent_record": "10-5",
-    "opponent_projected": 159,
-    "projected": 129.1
+    "opponent_projected": 156.2,
+    "projected": 127.9
    },
    {
     "owner": "Theo",
@@ -95,8 +104,8 @@
     "opponent_owner": "philosopherdan",
     "opponent_team": "South Shore Dirty Dawgs",
     "opponent_record": "10-5",
-    "opponent_projected": 159,
-    "projected": 137.6
+    "opponent_projected": 156.2,
+    "projected": 139
    }
   ],
   "lineup_alarm": [
