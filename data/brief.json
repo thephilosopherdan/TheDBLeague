@@ -1,36 +1,36 @@
 {
- "generated_at": "2026-12-31T09:59:32.255Z",
+ "generated_at": "2026-12-31T19:15:51.656Z",
  "location": "Hanover, MA",
  "weather": {
   "date": "2026-12-31",
   "high_f": 38,
-  "low_f": 30,
-  "precip_chance_pct": 1,
+  "low_f": 25,
+  "precip_chance_pct": 0,
   "summary": "Fog",
   "afternoon": [
    {
     "hour": "08:00",
-    "temp_f": 30,
+    "temp_f": 26,
     "precip_chance_pct": 0
    },
    {
     "hour": "09:00",
-    "temp_f": 31,
+    "temp_f": 28,
     "precip_chance_pct": 0
    },
    {
     "hour": "10:00",
-    "temp_f": 33,
+    "temp_f": 31,
     "precip_chance_pct": 0
    },
    {
     "hour": "11:00",
-    "temp_f": 35,
+    "temp_f": 34,
     "precip_chance_pct": 0
    },
    {
     "hour": "12:00",
-    "temp_f": 37,
+    "temp_f": 36,
     "precip_chance_pct": 0
    },
    {
@@ -79,8 +79,8 @@
     "opponent_owner": "tpatuto",
     "opponent_team": "Vermont Maple Baddies",
     "opponent_record": "11-4",
-    "opponent_projected": 134.8,
-    "projected": 162.3
+    "opponent_projected": 135.2,
+    "projected": 161.5
    },
    {
     "owner": "Melissa",
@@ -89,8 +89,8 @@
     "opponent_owner": "SquirtleSquad187",
     "opponent_team": "Warren-G Regulators",
     "opponent_record": "8-7",
-    "opponent_projected": 127.8,
-    "projected": 127.8
+    "opponent_projected": 128.2,
+    "projected": 129.1
    },
    {
     "owner": "Theo",
@@ -100,7 +100,7 @@
     "opponent_team": "Reno Deputies",
     "opponent_record": "7-8",
     "opponent_projected": 131.4,
-    "projected": 138.1
+    "projected": 138.4
    }
   ],
   "lineup_alarm": [
