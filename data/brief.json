@@ -1,72 +1,72 @@
 {
- "generated_at": "2026-12-31T01:31:32.332Z",
+ "generated_at": "2026-12-31T09:59:32.255Z",
  "location": "Hanover, MA",
  "weather": {
-  "date": "2026-12-30",
-  "high_f": 37,
-  "low_f": 32,
-  "precip_chance_pct": 27,
-  "summary": "Cloudy",
+  "date": "2026-12-31",
+  "high_f": 38,
+  "low_f": 30,
+  "precip_chance_pct": 1,
+  "summary": "Fog",
   "afternoon": [
    {
     "hour": "08:00",
-    "temp_f": 32,
-    "precip_chance_pct": 27
+    "temp_f": 30,
+    "precip_chance_pct": 0
    },
    {
     "hour": "09:00",
-    "temp_f": 32,
-    "precip_chance_pct": 13
+    "temp_f": 31,
+    "precip_chance_pct": 0
    },
    {
     "hour": "10:00",
-    "temp_f": 32,
-    "precip_chance_pct": 10
+    "temp_f": 33,
+    "precip_chance_pct": 0
    },
    {
     "hour": "11:00",
-    "temp_f": 32,
-    "precip_chance_pct": 23
+    "temp_f": 35,
+    "precip_chance_pct": 0
    },
    {
     "hour": "12:00",
-    "temp_f": 35,
-    "precip_chance_pct": 4
+    "temp_f": 37,
+    "precip_chance_pct": 0
    },
    {
     "hour": "16:00",
-    "temp_f": 36,
-    "precip_chance_pct": 1
+    "temp_f": 35,
+    "precip_chance_pct": 0
    },
    {
     "hour": "17:00",
-    "temp_f": 35,
+    "temp_f": 33,
     "precip_chance_pct": 0
    },
    {
     "hour": "18:00",
-    "temp_f": 34,
+    "temp_f": 32,
     "precip_chance_pct": 0
    },
    {
     "hour": "19:00",
-    "temp_f": 34,
+    "temp_f": 32,
     "precip_chance_pct": 0
    }
   ]
  },
  "boston": {
-  "last_night": [],
-  "today": [
+  "last_night": [
    {
     "league": "NBA",
-    "line": "BOS at CHI, 8:00 PM"
+    "line": "BOS 115, CHI 100 (F)"
    },
    {
     "league": "NHL",
-    "line": "EDM at BOS, 7:30 PM"
+    "line": "EDM 4, BOS 1 (F)"
    }
-  ]
+  ],
+  "today": []
  },
  "fantasy": {
   "week": 17,
@@ -79,7 +79,7 @@
     "opponent_owner": "tpatuto",
     "opponent_team": "Vermont Maple Baddies",
     "opponent_record": "11-4",
-    "opponent_projected": 134.9,
+    "opponent_projected": 134.8,
     "projected": 162.3
    },
    {
@@ -90,7 +90,7 @@
     "opponent_team": "Warren-G Regulators",
     "opponent_record": "8-7",
     "opponent_projected": 127.8,
-    "projected": 127.7
+    "projected": 127.8
    },
    {
     "owner": "Theo",
@@ -99,7 +99,7 @@
     "opponent_owner": "ryguy5188",
     "opponent_team": "Reno Deputies",
     "opponent_record": "7-8",
-    "opponent_projected": 131.5,
+    "opponent_projected": 131.4,
     "projected": 138.1
    }
   ],
